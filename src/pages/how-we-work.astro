@@ -6,70 +6,59 @@ import CTAStrip from '../components/CTAStrip.astro';
 
 <Base>
   <PageHeader
-    eyebrow="How we work"
-    headline="Here's what happens when you call us."
-    subheadline="If you’ve got an example in mind, that’s plenty. You don’t need to send us any files."
+    eyebrow="How it works · Illustrative example"
+    headline="The crew built two gates. The invoice only showed one."
+    subheadline="The customer approved the second gate by text. The crew saw the message. The person doing the billing never did. Here’s how we’d work through it."
   />
 
-  <!-- Engagement Timeline -->
-  <section class="timeline reveal">
+  <!-- Illustrative example: four steps -->
+  <section class="timeline reveal" aria-label="Illustrative example in four steps">
     <div class="timeline-inner">
       <div class="timeline-step">
         <div class="step-marker">1</div>
         <div class="step-content">
-          <h2>We talk</h2>
-          <p>The first 30 minutes are free. Tell us what happened the last time a job went sideways. What did it take to straighten it out? We can walk you through an existing example if we’ve done something similar that we can share.</p>
+          <h2>Start with the last invoice</h2>
+          <p>We’d sit down with the person who sent it. Where did the price come from? Could they see anything that had changed since the original estimate?</p>
         </div>
       </div>
       <div class="timeline-step">
         <div class="step-marker">2</div>
         <div class="step-content">
-          <h2>We look at how the work gets done</h2>
-          <p>If it’s worth a closer look, we’ll agree on the scope and cost of an AI and operations assessment. We’ll follow the work through your business, talk with the people involved and recommend where to start. You can take it from there.</p>
+          <h2>Give the approval a home</h2>
+          <p>The crew lead puts the customer’s approval on the job record. The office sees it alongside the original estimate before billing.</p>
         </div>
       </div>
       <div class="timeline-step">
         <div class="step-marker">3</div>
         <div class="step-content">
-          <h2>We work alongside you for 90 days</h2>
-          <p>If you’d like help putting the plan in place, we’ll work directly with you or bring in your team. Together we’ll build and test the change using examples you approve, then practice running it without us.</p>
+          <h2>Try a job where the price is missing</h2>
+          <p>An assistant could flag the second gate and the missing price. The office checks with the crew lead. A person confirms the amount and sends the invoice.</p>
         </div>
       </div>
       <div class="timeline-step">
         <div class="step-marker">4</div>
-        <div class="step-content" id="advice">
-          <h2>You decide how much help you still need</h2>
-          <p>We look at what changed and leave the instructions with you. Some owners want someone they can call as their business grows. If that’s useful, we’ll agree on what ongoing advice covers and what it costs.</p>
+        <div class="step-content">
+          <h2>See what made it onto the bill</h2>
+          <p>Take the last ten jobs with approved changes. How many invoices included those changes the first time? Run the same check after the team tries the new process.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Differentiator Block -->
-  <section class="differentiators reveal">
+  <!-- Ongoing advice note, outside the example -->
+  <section class="differentiators reveal" id="advice">
     <div class="diff-inner">
       <div class="diff-item">
-        <h3>What if something goes wrong?</h3>
-        <p>A file doesn’t come in or someone enters the same order twice. We test situations like those and agree on who needs to know and what they should do.</p>
-      </div>
-      <div class="diff-item">
-        <h3>How will I know it worked?</h3>
-        <p>If we’re working on billing, we might compare the changes customers approved with the changes that made it onto their invoices. We’ll agree on a measure before we start.</p>
-      </div>
-      <div class="diff-item">
-        <h3>You stay in control of what matters.</h3>
-        <p>You decide who can approve a payment, send a quote or promise a delivery date.</p>
-      </div>
-      <div class="diff-item">
-        <h3>We're not selling you software.</h3>
-        <p>We’ll look at what you already use first and discuss any additional cost before you decide.</p>
+        <h2>What would this take at your business?</h2>
+        <p>Sometimes the job record already has a place for changes. We’d check that before suggesting new software. If you’d like ongoing advice after the project, we’ll agree on scope and price separately.</p>
+        <a href="/services/#business-systems" class="diff-link">See what a paid assessment covers &rarr;</a>
       </div>
     </div>
   </section>
 
   <CTAStrip
-    headline="Want to see what this looks like for your business?"
-    buttonText="Let's talk"
+    headline="What was the last change you nearly missed?"
+    sub="Walk Dan through it in your own words. You don’t need to send a customer’s invoice."
   />
 </Base>
 
@@ -165,9 +154,6 @@ import CTAStrip from '../components/CTAStrip.astro';
     max-width: var(--max-width-narrow);
     margin: 0 auto;
     padding: 0 var(--space-3);
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-3);
   }
 
   .diff-item {
@@ -184,10 +170,10 @@ import CTAStrip from '../components/CTAStrip.astro';
     box-shadow: var(--shadow-md);
   }
 
-  .diff-item h3 {
+  .diff-item h2 {
     font-family: var(--font-heading);
     font-weight: var(--font-weight-heading);
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     color: var(--color-navy);
     margin-bottom: var(--space-2);
   }
@@ -198,6 +184,16 @@ import CTAStrip from '../components/CTAStrip.astro';
     color: var(--color-text);
     line-height: 1.6;
   }
+
+  .diff-link {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading-medium);
+    color: var(--color-deep-teal);
+  }
+
+  .diff-link:hover { text-decoration: underline; }
 
   @media (max-width: 768px) {
     .timeline-inner::before {
@@ -217,10 +213,6 @@ import CTAStrip from '../components/CTAStrip.astro';
     .step-content p,
     .diff-item p {
       font-size: 1rem;
-    }
-
-    .diff-inner {
-      grid-template-columns: 1fr;
     }
   }
 

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
 import ImprovementDiagram from '../../components/ImprovementDiagram.astro';
 import CTAStrip from '../../components/CTAStrip.astro';
+import site from '../../data/site.json';
 
 const expect = [
   { title: "Pick a recent job.", body: "Who took the call? What did they write down? Where did it go next?" },
@@ -10,57 +11,25 @@ const expect = [
   { title: "Decide what’s worth changing.", body: "We look at what you already own, what could be automated and where a person needs to make the call." },
   { title: "Get a plan.", body: "You’ll know what we’d do first, why we’d do it and how to tell if it helped. You can put the plan to work yourself." },
 ];
-
-const situations = [
-  { title: "Work gets dropped or runs late", body: "A customer says yes on Friday. The person who does the scheduling finds out on Wednesday." },
-  { title: "Extra work goes unbilled", body: "The crew took care of it. The office billed the original estimate." },
-  { title: "Customer inquiries go unanswered", body: "Two people saw the email. Each thought the other had replied." },
-  { title: "The business depends on one person", body: "You take a few days off and the office still has to call you." },
-  { title: "You want to do something new", body: "A new service, a better way of working, or an idea you've been meaning to pursue, but no clear place to start." },
-];
 ---
 
 <Base>
   <ServiceHero
     eyebrow="Services"
-    headline="Start with the problem. The right fix follows."
-    sub="A business doing $3 million a year can still depend on the owner remembering what a customer said on Tuesday. We look at what’s landing on your desk and why it keeps coming back."
+    headline="What would you fix first?"
+    sub="On a free call, we’ll talk through one job that took more of your time than it should have. If it’s worth looking into, we’ll tell you what a paid assessment would cover and what it would cost."
     primaryText="Book a 30-minute call with Dan"
-    primaryHref="/contact/"
-    note="30 minutes. No pitch, no obligation."
+    note="You’ll speak directly with Dan Rockhold."
   />
-
-  <!-- Situations: editorial numbered list -->
-  <section class="sx-section situations reveal">
-    <div class="sx-wrap situations-grid">
-      <div class="situations-head">
-        <p class="sx-kicker">What we are usually called about</p>
-        <h2 class="sx-title">What's getting in the way of your business?</h2>
-      </div>
-      <div class="situations-body">
-        <ol class="situations-list">
-          {situations.map((s, i) => (
-            <li>
-              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  </section>
 
   <!-- Featured primary service -->
   <section class="featured reveal" id="business-systems" aria-labelledby="primary-title">
     <div class="featured-texture" aria-hidden="true"></div>
     <div class="sx-wrap featured-grid">
       <div class="featured-copy">
-        <p class="featured-kicker">Where we start</p>
+        <p class="featured-kicker">The paid assessment</p>
         <h2 id="primary-title">AI &amp; Operations Assessment</h2>
-        <p class="featured-lead">Before we recommend spending money on anything, we’d like to see how the work gets done. Our initial call is free. The assessment is a paid engagement.</p>
+        <p class="featured-lead">You get a plan you can use yourself. It spells out where the work gets held up, the first change we’d try and how to tell if it worked.</p>
         <ol class="expect">
           {expect.map((e, i) => (
             <li>
@@ -70,8 +39,8 @@ const situations = [
           ))}
         </ol>
         <div class="featured-actions">
-          <a href="/contact/" class="sx-btn">Book a 30-minute call with Dan</a>
-          <a href="/how-we-work/" class="featured-link">How an engagement runs &rarr;</a>
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="sx-btn">Book a 30-minute call with Dan</a>
+          <a href="/how-we-work/" class="featured-link">See an example of an unbilled change &rarr;</a>
         </div>
       </div>
       <div class="featured-visual">
@@ -83,7 +52,7 @@ const situations = [
   <!-- Supporting offerings -->
   <section class="sx-section sx-section-alt support reveal">
     <div class="sx-wrap">
-      <h2 class="support-title">If you’d like us to help put it in place</h2>
+      <h2 class="support-title">Want help putting the plan to work?</h2>
       <div class="support-grid">
         <article class="concierge">
           <p class="tag">Business &amp; team</p>
@@ -98,60 +67,17 @@ const situations = [
           <a href="/services/ai-concierge/#individual" class="sx-link">See the individual program &rarr;</a>
         </article>
       </div>
+      <p class="web-note">Need a website or a customer booking process? <a href="/services/websites/" class="sx-link">See our website work &rarr;</a></p>
     </div>
   </section>
 
   <CTAStrip
-    headline="What still comes back to you?"
-    buttonText="Book a 30-minute call with Dan"
-    buttonHref="/contact/"
-    note="30 minutes. No pitch, no obligation."
+    headline="Which job would you want us to look at?"
+    sub="A recent example is plenty for the first call."
   />
 </Base>
 
 <style>
-  /* Situations */
-  .situations-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: var(--space-8);
-    align-items: start;
-  }
-
-  .situations-head .sx-title { max-width: 16ch; }
-
-  .situations-list { list-style: none; border-bottom: 1px solid var(--color-border); }
-
-  .situations-list li {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: var(--space-2);
-    padding: 32px 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .num {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading-medium);
-    font-size: 0.9375rem;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-teal);
-    padding-top: 5px;
-  }
-
-  .situations-list h3 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.375rem;
-    line-height: 1.25;
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-navy);
-    margin-bottom: var(--space-1);
-  }
-
-  .situations-list p { font-size: 1.125rem; line-height: 1.55; max-width: 54ch; text-wrap: pretty; }
-
   /* Featured primary */
   .featured {
     position: relative;
@@ -159,6 +85,7 @@ const situations = [
     isolation: isolate;
     background: var(--color-navy);
     padding: calc(var(--space-12) + var(--space-3)) 0;
+    margin-top: var(--space-8); /* keep a clear light band after the navy hero */
   }
 
   .featured-texture {
@@ -322,17 +249,15 @@ const situations = [
   .web p:not(.tag) { margin-bottom: var(--space-2); }
   .web .sx-link { margin-top: auto; }
 
+  .web-note { margin-top: var(--space-5); font-size: 1.0625rem; }
+
   @media (max-width: 960px) {
-    .situations-grid, .featured-grid, .support-grid { grid-template-columns: 1fr; gap: var(--space-5); }
-    .situations-head .sx-title { max-width: 24ch; }
+    .featured-grid, .support-grid { grid-template-columns: 1fr; gap: var(--space-5); }
     .featured-visual { max-width: 460px; }
     .web { border-left: none; border-top: 1px solid var(--color-border); padding: var(--space-3) 0 0; }
   }
 
   @media (max-width: 640px) {
-    .situations-list li { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-1); padding: var(--space-3) 0; }
-    .situations-list h3 { font-size: 1.1875rem; }
-    .situations-list p { font-size: 1.0625rem; }
     .featured { padding: var(--space-8) 0; }
     .concierge { padding: var(--space-3); }
   }

@@ -1,17 +1,19 @@
 ---
 // Closing call to action for Operations Notes articles. Sits outside the article body on a navy band.
+import site from '../data/site.json';
+interface Props {
+  headline: string;
+  body: string;
+}
+const { headline, body } = Astro.props;
 ---
 
 <section class="note-cta" aria-labelledby="note-cta-title">
   <div class="note-cta-inner">
-    <h2 id="note-cta-title">Know something in your business could work better?</h2>
-    <p>
-      Standard Method Group helps businesses find operational problems and put practical improvements in place.
-      That starts with a conversation about where work gets stuck.
-    </p>
+    <h2 id="note-cta-title">{headline}</h2>
+    <p>{body}</p>
     <div class="note-cta-actions">
-      <a href="/contact/" class="note-cta-primary">Book a 30-minute call with Dan</a>
-      <a href="/services/" class="note-cta-secondary">Explore our services</a>
+      <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="note-cta-primary">Book a 30-minute call with Dan</a>
     </div>
   </div>
 </section>
@@ -71,18 +73,10 @@
 
   .note-cta-primary:hover { background: var(--color-deep-teal); color: var(--color-white); }
 
-  .note-cta-secondary {
-    color: var(--color-white);
-    padding: 13px 26px;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-  }
-
-  .note-cta-secondary:hover { border-color: var(--color-white); color: var(--color-white); }
-
   @media (max-width: 768px) {
     .note-cta { padding: var(--space-5) 0; margin-top: var(--space-8); }
     h2 { font-size: 1.5rem; }
     .note-cta-actions { flex-direction: column; }
-    .note-cta-primary, .note-cta-secondary { text-align: center; }
+    .note-cta-primary { text-align: center; }
   }
 </style>

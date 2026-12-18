@@ -1,21 +1,21 @@
 [
   {
     "id": "smg-site",
-    "status": "Our own site",
+    "status": "Previous SMG layouts",
     "approved": true,
     "title": "Standard Method Group",
-    "summary": "Our own website: the design system, typography, and diagrams this page is built with.",
+    "summary": "Earlier layouts from the SMG website, shown on a computer and a phone.",
     "facts": [
       "Built as a static site, with fonts hosted on the same domain",
       "Designed to work from small phones to wide desktop screens",
       "Respects reduced-motion preferences"
     ],
     "desktop": [
-      { "image": "desktop-home-hero", "caption": "Home page: the opening screen and the method diagram" },
+      { "image": "desktop-home-hero", "caption": "Earlier home page layout: the opening screen and the method diagram" },
       { "image": "desktop-services-primary", "caption": "Services: a featured section with a purpose-built diagram" }
     ],
     "mobile": [
-      { "image": "mobile-ai-benefits", "caption": "A connected sequence on a phone" },
+      { "image": "mobile-ai-benefits", "caption": "Earlier layout: a connected sequence on a phone" },
       { "image": "mobile-home-hero", "caption": "The same design system at 390 px" }
     ]
   }

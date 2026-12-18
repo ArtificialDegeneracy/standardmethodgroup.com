@@ -7,37 +7,17 @@ import CTAStrip from '../components/CTAStrip.astro';
 <Base>
   <!-- Founder Hero -->
   <Hero>
-    <p class="founder-eyebrow">About</p>
-    <h1 class="founder-headline">Why I started Standard Method Group</h1>
+    <p class="founder-eyebrow">About Dan Rockhold</p>
+    <h1 class="founder-headline">I’m Dan. I’ll take your call.</h1>
   </Hero>
 
   <!-- Founder Bio -->
   <section class="founder-bio reveal">
     <div class="founder-bio-inner">
-      <p>I’m Dan Rockhold. I’ve spent years working on how large companies get work done. One thing I’ve learned is that the fastest way to understand a problem is to sit down with the person who has to deal with it every day.</p>
       <p>Ask an owner who handles billing and you’ll get a name. Ask the person who handles billing what they’re waiting on and you’ll often hear the owner’s name. That’s the part I’m interested in.</p>
+      <p>I’ve spent years working on how large companies get work done. When I want to understand a problem, I sit down with the person who has to deal with it every day.</p>
+      <p>If the software you’re paying for can already do the job, I’d like to find that out before you spend another dollar.</p>
       <!-- Portrait placeholder: add <img> here when headshot is available -->
-    </div>
-  </section>
-
-  <!-- Competitive Positioning -->
-  <section class="positioning reveal">
-    <div class="positioning-inner">
-      <div class="position-grid">
-        <div class="position-item">
-          <strong>We don't start with a tool.</strong>
-          <span>The problem decides the solution. Sometimes that is software, sometimes a website, and sometimes a change to how the work is handed off that costs nothing.</span>
-        </div>
-        <div class="position-item">
-          <strong>We don't sell software.</strong>
-          <span>If the software you’re paying for can already do the job, I’d like to find that out before you spend another dollar.</span>
-        </div>
-        <div class="position-item">
-          <strong>We don't assume the first solution is the right one.</strong>
-          <span>We work out what your business needs by understanding how it runs, then test the idea before we build it.</span>
-        </div>
-      </div>
-      <p class="positioning-line">Sometimes I work with several people in the same business. Other times it’s just the owner and me.</p>
     </div>
   </section>
 
@@ -53,8 +33,8 @@ import CTAStrip from '../components/CTAStrip.astro';
   </section>
 
   <CTAStrip
-    headline="Want to see if we're a fit?"
-    buttonText="Book a 30-minute call with Dan"
+    headline="Where does your team still wait for you?"
+    sub="If you work on your own, tell me what’s waiting for you when you get home."
   />
 </Base>
 
@@ -102,66 +82,6 @@ import CTAStrip from '../components/CTAStrip.astro';
 
   .founder-bio p:last-child {
     margin-bottom: 0;
-  }
-
-  /* Positioning */
-  .positioning {
-    padding: var(--space-8) 0;
-    background: var(--color-warm-white-alt);
-  }
-
-  .positioning-inner {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 var(--space-3);
-  }
-
-  .position-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-3);
-  }
-
-  .position-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    background: var(--color-white);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    padding: var(--space-3);
-    line-height: 1.6;
-    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
-  }
-
-  .position-item:hover {
-    transform: var(--lift);
-    box-shadow: var(--shadow-md);
-  }
-
-  .position-item strong {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.125rem;
-    color: var(--color-navy);
-  }
-
-  .position-item span {
-    font-family: var(--font-body);
-    font-size: 1.0625rem;
-    color: var(--color-text-secondary);
-  }
-
-  .positioning-line {
-    font-family: var(--font-body);
-    font-style: italic;
-    font-size: 1.25rem;
-    color: var(--color-text);
-    line-height: 1.6;
-    text-align: center;
-    max-width: 680px;
-    margin: var(--space-5) auto 0;
   }
 
   /* Local — dark color band */
@@ -219,18 +139,8 @@ import CTAStrip from '../components/CTAStrip.astro';
       padding: var(--space-5) 0;
     }
 
-    .founder-bio p,
-    .position-item strong,
-    .position-item span {
+    .founder-bio p {
       font-size: 1rem;
-    }
-
-    .position-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .positioning-line {
-      font-size: 1.125rem;
     }
 
     .local-inner {
@@ -239,13 +149,4 @@ import CTAStrip from '../components/CTAStrip.astro';
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .position-item {
-      transition: none;
-    }
-
-    .position-item:hover {
-      transform: none;
-    }
-  }
 </style>

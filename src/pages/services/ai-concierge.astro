@@ -3,14 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
 import CycleDiagram from '../../components/CycleDiagram.astro';
 import CTAStrip from '../../components/CTAStrip.astro';
-
-// Places to start, each a numbered step in the chain.
-const benefits = [
-  { title: "The morning list", body: "Which orders are waiting on you? Which replies did you promise yesterday? Decide what belongs at the top." },
-  { title: "Customer replies", body: "Use a few examples of your own writing to prepare a first draft. Read it and change what you need to before it goes out." },
-  { title: "The next person", body: "When you’ve finished your part of a job, what does the person picking it up need from you?" },
-  { title: "An exception", body: "Two people gave the customer different dates. Have the assistant flag the conflict for you to settle." },
-];
+import site from '../../data/site.json';
 
 const months = [
   { title: "First month", body: "Use the assessment to choose a starting point. Agree on what information we can use and set up a first version together." },
@@ -42,47 +35,40 @@ const faqs = [
 <Base>
   <ServiceHero
     eyebrow="90-day AI enablement"
-    headline="Your first 90 days with SMG."
-    sub="You can work one-on-one with Dan or bring in your team. We’ll take a job you do regularly and build an AI assistant around the parts you’d like help with."
+    headline="Who needs to be in the room?"
+    sub="For 90 days, we’ll work on a task you already do. We’ll set up an AI assistant, try it on examples you approve and show you how to check its work."
     primaryText="Book a 30-minute call with Dan"
-    primaryHref="/contact/"
     secondaryText="Compare the two programs ↓"
     secondaryHref="#programs"
-    note="30 minutes. No pitch, no obligation."
+    note="Your first call is free. The assessment is paid."
   />
 
-  <!-- The situation: one large statement, supporting text beside it -->
-  <section class="sx-section situation reveal">
-    <div class="sx-wrap situation-grid">
-      <h2 class="statement">What would you like to stop doing by hand?</h2>
-      <div class="situation-text">
-        <p>When several suppliers reply at once, how do you know what’s on the shelf and what’s only available to order?</p>
-        <p>An AI assistant can group replies by request and flag that difference. The buyer checks the price and decides what to promise the customer.</p>
-      </div>
-    </div>
-  </section>
+  <!-- Programs: team first, then individual -->
+  <section class="sx-section begin reveal" id="programs">
+    <div class="sx-wrap">
+      <p class="sx-kicker">Programs</p>
+      <h2 class="sx-title">Your team or just you?</h2>
+      <p class="sx-lead">Choose based on who does the work. Even if you have employees, the one-on-one program may be the right fit.</p>
 
-  <!-- Four reasons: a connected sequence -->
-  <section class="sx-section sx-section-alt benefits reveal">
-    <div class="sx-wrap benefits-grid">
-      <div class="benefits-head">
-        <p class="sx-kicker">What we work on</p>
-        <h2 class="sx-title">A few places we could start.</h2>
+      <div class="begin-grid">
+        <article class="option option-a" id="team">
+          <p class="option-tag">Eight one-hour sessions over 90 days</p>
+          <h3>Business &amp; Team AI Enablement</h3>
+          <p>Your team can try a change together. For example, the office could check a draft invoice against the changes your crew recorded. The person who sends the bill approves the final amount.</p>
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="option-book">Book a 30-minute call with Dan &rarr;</a>
+        </article>
+        <article class="option option-b" id="individual">
+          <p class="option-tag">Six one-hour sessions over 90 days</p>
+          <h3>Individual AI Enablement</h3>
+          <p>You and Dan can turn a voice memo into a draft estimate in your own format. If the recording leaves out a quantity, the assistant flags it for you to check before you send it.</p>
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="option-book">Book a 30-minute call with Dan &rarr;</a>
+        </article>
       </div>
-      <ol class="chain">
-        {benefits.map((b, i) => (
-          <li>
-            <span class="chain-node" aria-hidden="true">{i + 1}</span>
-            <h3>{b.title}</h3>
-            <p>{b.body}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
   <!-- 90 days: months beside the diagram -->
-  <section class="sx-section ninety reveal" id="ninety">
+  <section class="sx-section sx-section-alt ninety reveal" id="ninety">
     <div class="sx-wrap">
       <p class="sx-kicker">How it works</p>
       <h2 class="sx-title">How we spend the 90 days</h2>
@@ -100,30 +86,7 @@ const faqs = [
         </ol>
         <div class="diagram"><CycleDiagram /></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Programs: team first, then individual -->
-  <section class="sx-section sx-section-alt begin reveal" id="programs">
-    <div class="sx-wrap">
-      <p class="sx-kicker">Programs</p>
-      <h2 class="sx-title">Working with a team or on your own?</h2>
-      <p class="sx-lead">Both programs run for 90 days. The difference is who needs to be in the room.</p>
-
-      <div class="begin-grid">
-        <article class="option option-a" id="team">
-          <p class="option-tag">Eight one-hour sessions</p>
-          <h3>Business &amp; Team AI Enablement</h3>
-          <p>If an estimate changes on a job, the person in the field and the person preparing the invoice both need to know. We bring them in as needed, agree on who does what and test it on the same job.</p>
-        </article>
-        <article class="option option-b" id="individual">
-          <p class="option-tag option-tag-quiet">Six one-hour sessions</p>
-          <h3>Individual AI Enablement</h3>
-          <p>Work directly with Dan. You might spend your day with customers, leave yourself a voice memo in the truck and sit down to write estimates after dinner. We can start with that memo and work out how much of the estimate can be ready for you to check when you get back.</p>
-        </article>
-      </div>
-
-      <p class="either-note">If your business has employees but the work you need help with is your own, the individual program may be a better fit.</p>
+      <p class="ninety-note">The timing depends on the work you choose and who needs to be involved.</p>
     </div>
   </section>
 
@@ -165,92 +128,12 @@ const faqs = [
   </section>
 
   <CTAStrip
-    headline="What would you bring to the first session?"
-    sub="Let’s talk about it for 30 minutes."
-    buttonText="Book a 30-minute call with Dan"
-    buttonHref="/contact/"
+    headline="Which task would you want to try first?"
+    sub="Tell Dan who handles it today and where you still have to step in."
   />
 </Base>
 
 <style>
-  /* Situation */
-  .situation { padding: calc(var(--space-12) + var(--space-3)) 0; }
-
-  .situation-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-8);
-    align-items: start;
-  }
-
-  .statement {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-    line-height: 1.06;
-    letter-spacing: var(--tracking-display);
-    color: var(--color-navy);
-    max-width: 16ch;
-  }
-
-  .situation-text { padding-top: var(--space-1); }
-  .situation-text p { font-size: var(--text-lead); color: var(--color-text-secondary); margin-bottom: var(--space-3); text-wrap: pretty; }
-
-  /* Benefits as a connected chain */
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-8);
-    align-items: start;
-  }
-
-  .chain { list-style: none; position: relative; padding-left: 72px; }
-  .chain li { position: relative; padding-bottom: var(--space-5); }
-  .chain > li:last-child { padding-bottom: 0; }
-
-  .chain > li:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    left: -51px;
-    top: 44px;
-    bottom: 0;
-    width: 2px;
-    background: linear-gradient(var(--color-teal), var(--color-teal-light));
-    opacity: 0.55;
-  }
-
-  .chain-node {
-    position: absolute;
-    left: -72px;
-    top: 0;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--color-navy);
-    color: var(--color-teal-light);
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1rem;
-    box-shadow: 0 0 0 6px var(--color-warm-white-alt);
-  }
-
-  .chain h3 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.625rem;
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-navy);
-    line-height: 1.2;
-    padding-top: 6px;
-    margin-bottom: var(--space-1);
-    text-wrap: balance;
-  }
-
-  .chain > li > p { font-size: 1.1875rem; line-height: 1.55; max-width: 48ch; text-wrap: pretty; }
-
   /* 90 days */
   .ninety-grid {
     margin-top: var(--space-5);
@@ -329,17 +212,22 @@ const faqs = [
     margin-bottom: var(--space-1);
   }
 
-  .option-tag-quiet { color: var(--color-text-secondary); }
+  .option { display: flex; flex-direction: column; }
 
-  .either-note {
-    margin-top: var(--space-5);
+  .option-book {
+    margin-top: auto;
     padding-top: var(--space-3);
-    border-top: 1px solid var(--color-border);
-    max-width: 62ch;
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    color: var(--color-deep-teal);
+  }
+
+  .option-book:hover { text-decoration: underline; }
+
+  .ninety-note {
+    margin-top: var(--space-5);
+    font-size: 1rem;
     color: var(--color-text-secondary);
-    text-wrap: pretty;
   }
 
   /* Scope */
@@ -416,32 +304,19 @@ const faqs = [
   .faq-item[open] .faq-icon::after { transform: rotate(90deg); opacity: 0; }
 
   @media (max-width: 960px) {
-    .situation-grid, .benefits-grid, .ninety-grid, .begin-grid, .scope-grid, .faq-grid {
+    .ninety-grid, .begin-grid, .scope-grid, .faq-grid {
       grid-template-columns: 1fr;
       gap: var(--space-5);
     }
-
-    .situation { padding: var(--space-8) 0; }
-    .statement { max-width: 18ch; }
 
     .option, .option-a { padding: var(--space-3); }
   }
 
   @media (max-width: 640px) {
     .sx-section { padding: var(--space-5) 0 calc(var(--space-5) + var(--space-1)); }
-    .situation { padding: var(--space-8) 0 var(--space-5); }
-    .chain > li { padding-bottom: var(--space-3); }
     .ninety-grid, .begin-grid, .scope-grid { margin-top: var(--space-3); gap: var(--space-3); }
-    .either-note { margin-top: var(--space-3); padding-top: var(--space-2); }
+    .ninety-note { margin-top: var(--space-3); }
     .faq { gap: var(--space-1); }
-  }
-
-  @media (max-width: 480px) {
-    .chain { padding-left: 60px; }
-    .chain-node { left: -60px; width: 40px; height: 40px; }
-    .chain > li:not(:last-child)::before { left: -41px; top: 40px; }
-    .chain h3 { font-size: 1.375rem; }
-    .chain > li > p { font-size: 1.0625rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {

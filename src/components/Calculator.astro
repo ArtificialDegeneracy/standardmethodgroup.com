@@ -1,5 +1,6 @@
 ---
 import { adminCost, missedInquiries, money, DEFAULT_RATE } from '../lib/calculator';
+import site from '../data/site.json';
 
 // Defaults are placeholders the visitor replaces, not industry data.
 const admin = { hours: 10, rate: DEFAULT_RATE };
@@ -133,10 +134,10 @@ const presets = [20, 25, 30, 35, 40];
   <div class="calc-lead">
     <div class="calc-lead-texture" aria-hidden="true"></div>
     <div class="calc-lead-inner">
-      <h2>Want to talk through these numbers?</h2>
-      <p>Book a 30-minute conversation and we'll walk through what's realistic for your business.</p>
-      <a href="/contact/" class="lead-book">Talk through your numbers</a>
-      <p class="lead-alt">or email your results to <a href="mailto:dan@standardmethodgroup.com">dan@standardmethodgroup.com</a></p>
+      <h2>Which part of that time could you get back?</h2>
+      <p>Pick the task that took the most time last week, or a call you couldn’t get to. Dan can help you think through what could realistically change. You won’t need to send your numbers.</p>
+      <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="lead-book">Book a 30-minute call with Dan</a>
+      <p class="lead-alt">Your first call is free.</p>
     </div>
   </div>
 </section>
@@ -591,16 +592,8 @@ const presets = [20, 25, 30, 35, 40];
   .lead-alt {
     font-family: var(--font-body);
     font-size: 0.9375rem;
-    color: rgba(255, 255, 255, 0.5);
-    margin-top: var(--space-3);
-  }
-
-  .lead-alt a {
     color: rgba(255, 255, 255, 0.7);
-  }
-
-  .lead-alt a:hover {
-    color: var(--color-white);
+    margin-top: var(--space-3);
   }
 
   /* Mobile */

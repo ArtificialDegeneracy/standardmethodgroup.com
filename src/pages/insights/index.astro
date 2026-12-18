@@ -1,12 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
 
 const SITE = 'https://standardmethodgroup.com';
 
 const notes = (await getCollection('insights', ({ data }) => import.meta.env.DEV || !data.draft))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 const [lead, ...rest] = notes;
+
+// Index teaser where it differs from the article dek.
+const teaser: Record<string, string> = {
+  'your-business-might-be-losing-customers': 'Follow your last five inquiries. Who answered each one, and how long did it take?',
+};
 
 const dateLabel = (d: Date) => d.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -31,8 +37,8 @@ const breadcrumbs = {
   <header class="masthead">
     <div class="wrap">
       <p class="kicker">Operations Notes</p>
-      <h1>How service businesses actually run.</h1>
-      <p class="sub">Practical writing on where work gets stuck, what to fix first, and when technology helps. From Dan Rockhold at Standard Method Group.</p>
+      <h1>What’s happening in your business?</h1>
+      <p class="sub">Two things you can check for yourself, from Dan Rockhold.</p>
     </div>
   </header>
 
@@ -42,7 +48,7 @@ const breadcrumbs = {
         <article class="lead">
           <p class="meta"><time datetime={lead.data.publishedAt.toISOString().slice(0, 10)}>{dateLabel(lead.data.publishedAt)}</time></p>
           <h2><a href={`/insights/${lead.id}/`}>{lead.data.title}</a></h2>
-          <p class="dek">{lead.data.dek}</p>
+          <p class="dek">{teaser[lead.id] ?? lead.data.dek}</p>
           <a class="read" href={`/insights/${lead.id}/`}>Read the note<span class="sr-only">: {lead.data.title}</span> &rarr;</a>
         </article>
       )}
@@ -57,6 +63,11 @@ const breadcrumbs = {
           ))}
         </ul>
       )}
+
+      <p class="book">
+        Already know where you’re getting stuck?
+        <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Book a 30-minute call with Dan &rarr;</a>
+      </p>
     </div>
   </section>
 </Base>
@@ -158,6 +169,21 @@ const breadcrumbs = {
     font-family: var(--font-heading);
     font-weight: var(--font-weight-heading-medium);
     color: var(--color-navy);
+  }
+
+  .book {
+    margin: var(--space-5) 0 0;
+    font-size: 1.0625rem;
+    color: var(--color-text-secondary);
+  }
+
+  .book a {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading-medium);
+    color: var(--color-deep-teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
   }
 
   .sr-only {

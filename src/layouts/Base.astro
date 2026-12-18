@@ -10,7 +10,6 @@ import seoData from '../data/seo.json';
 import schemaData from '../data/schema.json';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import FloatingContact from '../components/FloatingContact.astro';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -82,7 +81,6 @@ const canonicalUrl = canonical ?? `https://standardmethodgroup.com${slug === '/'
     <main id="main-content">
       <slot />
     </main>
-    <FloatingContact />
     <Footer />
   </body>
 </html>

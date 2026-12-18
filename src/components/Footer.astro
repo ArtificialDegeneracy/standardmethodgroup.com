@@ -1,12 +1,14 @@
 ---
+import site from '../data/site.json';
+
 const companyLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
   { label: '90-Day AI Enablement', href: '/services/ai-concierge/' },
   { label: 'Website Development', href: '/services/websites/' },
-  { label: 'How We Work', href: '/how-we-work/' },
+  { label: 'How It Works', href: '/how-we-work/' },
   { label: 'Who We Help', href: '/who-we-help/' },
-  { label: 'About', href: '/about/' },
+  { label: 'About Dan', href: '/about/' },
   { label: 'Calculator', href: '/calculator/' },
   { label: 'Operations Notes', href: '/insights/' },
   { label: 'Contact', href: '/contact/' },
@@ -22,7 +24,7 @@ const legalLinks = [
     <div class="footer-col footer-brand">
       <span class="footer-wordmark">Standard Method Group</span>
       <p class="footer-blurb">Standard Method Group works with business owners and their teams on day-to-day operations and practical uses for AI. Based in Pinellas County, Florida.</p>
-      <a href="/contact/" class="footer-cta">Start a conversation &rarr;</a>
+      <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="footer-cta">Book a call with Dan &rarr;</a>
     </div>
 
     <div class="footer-col">

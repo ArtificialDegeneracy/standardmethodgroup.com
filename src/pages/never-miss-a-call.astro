@@ -3,6 +3,7 @@
 // GitHub Pages cannot issue HTTP redirects, so this page explains and points to /services/.
 import Base from '../layouts/Base.astro';
 import ServiceHero from '../components/ServiceHero.astro';
+import site from '../data/site.json';
 ---
 
 <Base noindex canonical="https://standardmethodgroup.com/services/">
@@ -13,7 +14,7 @@ import ServiceHero from '../components/ServiceHero.astro';
     primaryText="See our services"
     primaryHref="/services/"
     secondaryText="Book a 30-minute call with Dan"
-    secondaryHref="/contact/"
+    secondaryHref={site.bookingUrl}
   />
 
   <section class="sx-section">
@@ -21,7 +22,7 @@ import ServiceHero from '../components/ServiceHero.astro';
       <p class="sx-kicker">What we do instead</p>
       <h2 class="sx-title">We start with the problem and choose the fix after.</h2>
       <p class="sx-lead">Sometimes the answer to a missed-call problem is a voice system. Sometimes it is a change to who picks up, a faster follow-up, or a better handoff. We look at how your business runs first, then recommend what fits.</p>
-      <p class="sx-lead">You can see how we work on the <a class="sx-link" href="/services/">services page</a>, or <a class="sx-link" href="/contact/">book a 30-minute call</a> and describe what is going on.</p>
+      <p class="sx-lead">You can see how we work on the <a class="sx-link" href="/services/">services page</a>, or <a class="sx-link" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">book a 30-minute call</a> and describe what is going on.</p>
     </div>
   </section>
 </Base>

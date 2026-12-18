@@ -14,6 +14,7 @@ const { headline, subheadline, eyebrow } = Astro.props;
   {subheadline && (
     <p class="page-header-sub">{subheadline}</p>
   )}
+  <slot />
 </Hero>
 
 <style>

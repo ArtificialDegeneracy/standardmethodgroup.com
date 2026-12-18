@@ -1,6 +1,7 @@
 ---
 // Navy hero for service pages. Wraps the shared Hero backdrop and divider.
 import Hero from './Hero.astro';
+import site from '../data/site.json';
 interface Props {
   eyebrow: string;
   headline: string;
@@ -11,7 +12,8 @@ interface Props {
   secondaryHref?: string;
   note?: string;
 }
-const { eyebrow, headline, sub, primaryText, primaryHref = '/contact/', secondaryText, secondaryHref, note } = Astro.props;
+const { eyebrow, headline, sub, primaryText, primaryHref = site.bookingUrl, secondaryText, secondaryHref, note } = Astro.props;
+const external = primaryHref.startsWith('http');
 ---
 
 <Hero compact wide>
@@ -20,8 +22,8 @@ const { eyebrow, headline, sub, primaryText, primaryHref = '/contact/', secondar
   <p class="sh-sub">{sub}</p>
   {primaryText && (
     <div class="sh-ctas">
-      <a href={primaryHref} class="sh-cta">{primaryText}</a>
-      {secondaryText && secondaryHref && <a href={secondaryHref} class="sh-cta-2">{secondaryText}</a>}
+      <a href={primaryHref} class="sh-cta" target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{primaryText}</a>
+      {secondaryText && secondaryHref && <a href={secondaryHref} class="sh-cta-2" target={secondaryHref.startsWith('http') ? '_blank' : undefined} rel={secondaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}>{secondaryText}</a>}
     </div>
   )}
   {note && <p class="sh-note">{note}</p>}

@@ -1,77 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 import CTAStrip from '../components/CTAStrip.astro';
-import MethodDiagram from '../components/MethodDiagram.astro';
 import resultsData from '../data/results.json';
-import { getCollection } from 'astro:content';
+import site from '../data/site.json';
 
 // Only entries with approved: true render. See src/data/results.json.
 const results = resultsData.filter((r) => r.approved);
 
-// Latest published Operations Note; the preview section renders nothing when there are none.
-const latestNote = (await getCollection('insights', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())[0];
-
-const goingWrong = [
-  "Your office runs on texts, emails, and one person who knows where everything is.",
-  "Month-end reporting takes two days because nobody's pulling the data until the last minute.",
-  "A customer calls while you're on a job. By the time you call back, they've hired someone else.",
-  "You spend your evenings on paperwork instead of with your family.",
-];
-
-const comingNext = [
-  "You want to take on more work without hiring another person to hold it together.",
-  "You're adding a crew, a service, or a second location, and the way you run things won't stretch that far.",
-  "You want to know which jobs actually make money.",
-  "You want to use AI in your business and would like somebody to work through it with you.",
-];
-
-const steps = [
-  { title: "We talk", body: "Tell us about a job that took more of your time than it should have. The first 30 minutes are free. There’s nothing to prepare." },
-  { title: "We look into it", body: "In a paid assessment, we follow the work from one person to the next. You get our recommendations and can take them from there." },
-  { title: "We build it together", body: "Over 90 days we put the plan into practice with you. You try it on your own work between sessions and tell us where it still gives you trouble." },
-  { title: "We check back", body: "Did the change make a difference? We’ll compare it with where you started. Some owners keep us on as an advisor after that." },
-];
-
-const offerings = [
+const paths = [
   {
-    key: "systems",
-    tag: "Business & team",
-    name: "Working with your team",
-    body: "The person who quoted the job, the crew that did it and the person sending the invoice all have a piece of the story. We work with them to get the details to the right place while the job is still fresh.",
+    key: "team",
+    tag: "For teams",
+    name: "My team still has to call me.",
+    body: "A customer approves extra work by text. Your crew does it. The office sends the original invoice. Where should that approval have gone?",
     href: "/services/ai-concierge/#team",
-    cta: "How we work with teams",
+    cta: "See how we work with teams",
   },
   {
-    key: "concierge",
-    tag: "Individual owners",
-    name: "Working one-on-one",
-    body: "If you’re the one meeting customers all day and catching up at night, we can work directly with you. We’ll set up an AI assistant around your own work and show you how to make changes as you go.",
+    key: "individual",
+    tag: "For individual owners",
+    name: "I write estimates after dinner.",
+    body: "You already talked through the job in the truck. We can use that voice note to draft an estimate in your format. You check the price and send it.",
     href: "/services/ai-concierge/#individual",
-    cta: "See the individual program",
+    cta: "See the one-on-one program",
   },
-  {
-    key: "web",
-    tag: "Ongoing advice",
-    name: "An advisor you can call",
-    body: "You’re considering a new hire or a piece of software. It helps to talk it over with someone who already knows how the business runs.",
-    href: "/how-we-work/#advice",
-    cta: "About ongoing advice",
-  },
-];
-
-const audiences = [
-  { label: "Trades and construction", href: "/who-we-help/#trades-construction" },
-  { label: "Real estate teams", href: "/who-we-help/#real-estate" },
-  { label: "Property management", href: "/who-we-help/#property-management" },
-  { label: "Independent owners", href: "/who-we-help/#owners" },
-  { label: "Other service businesses", href: "/who-we-help/" },
 ];
 
 const faqs = [
   {
     q: "What does it cost to get started?",
-    a: "The first conversation is free. If you’d like us to take a closer look, we’ll explain what the assessment covers and what it costs. You decide whether to go ahead.",
+    a: "Your first 30 minutes with Dan are free. If a closer look makes sense, we’ll explain what a paid assessment covers and what it costs before you decide.",
+    href: "/services/#business-systems",
+    link: "What you get from the assessment",
   },
   {
     q: "Do I have to replace the software I already use?",
@@ -79,23 +39,21 @@ const faqs = [
   },
   {
     q: "Can I see an example first?",
-    a: "If we’ve done something similar that we can share, we’d be happy to walk you through it. We agree on the work and the fee before we build anything for your business.",
+    a: "Follow one change from a customer’s text through to the final invoice.",
+    href: "/how-we-work/",
+    link: "See the extra gate example",
   },
   {
     q: "Do you guarantee results?",
-    a: "No. We agree the problem, the measures, and what success looks like in writing before we build, record where you are today, and report against those measures. We are accountable for delivering what we agreed and for telling you honestly what happened. We don't promise revenue or any outcome that depends on things outside our control.",
-  },
-  {
-    q: "Can you help us start using AI?",
-    a: "Yes. For example, a buyer could start the day with a list of shipments waiting on paperwork. The buyer decides which supplier to call first.",
+    a: "We agree on a measure before we start and compare it with what happens after the change. We can’t guarantee savings or sales.",
+    href: "/calculator/",
+    link: "Estimate the cost of manual work",
   },
   {
     q: "Do you build websites?",
     a: "We take on select website projects. For one business, booking requests already went to the owner’s email. We kept that part and changed the form so the owner knew which trip the customer wanted and what dates they had in mind.",
-  },
-  {
-    q: "What happens after it's built?",
-    a: "We leave you with the agreed materials and show you how to use them. If you’d like us to stay involved, we’ll talk through what you need and price that separately.",
+    href: "/services/websites/",
+    link: "See what a website project includes",
   },
 ];
 
@@ -117,112 +75,82 @@ const transcript = [
   "[On screen, “Book a 30-minute call with Dan” at standardmethodgroup.com.]",
 ];
 
-const site = "https://standardmethodgroup.com";
+const SITE = "https://standardmethodgroup.com";
 const video = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
   name: "Just Checking In",
   description: "Just Checking In. How a team keeps a promise to a customer while the owner is in a meeting. An illustrated story with fictional characters.",
-  thumbnailUrl: `${site}/media/just-checking-in.jpg`,
-  contentUrl: `${site}/media/just-checking-in.mp4`,
+  thumbnailUrl: `${SITE}/media/just-checking-in.jpg`,
+  contentUrl: `${SITE}/media/just-checking-in.mp4`,
   uploadDate: "2026-12-17",
   duration: "PT1M17S",
   inLanguage: "en",
   transcript: transcript.join(" "),
-  publisher: { "@id": `${site}/#organization` },
+  publisher: { "@id": `${SITE}/#organization` },
 };
 ---
 
 <Base jsonLd={[video]}>
-  <!-- 1. Hero: outcome -->
+  <!-- 1. Hero: question, booking, film -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow">Business improvement consultancy &middot; Pinellas County, FL</p>
-        <h1 class="hero-headline">
-          <span class="hero-line">Better systems.</span>
-          <span class="hero-line hero-line-accent">Better business outcomes.</span>
-        </h1>
-        <p class="hero-sub">We help business owners put better systems in place as they grow. For a team, that might mean following up with customers without waiting on the owner. If you work on your own, it might mean using AI to draft estimates from voice notes.</p>
+        <p class="hero-eyebrow">Operations &amp; AI for service businesses &middot; Tampa Bay</p>
+        <h1 class="hero-headline">If you took tomorrow off, <span class="hero-accent">what would have to wait?</span></h1>
+        <p class="hero-sub">We help service businesses follow up with customers, get estimates out and bill for every change. Sometimes your team needs the right information sooner. Sometimes an AI assistant can take the first pass.</p>
         <div class="hero-ctas">
-          <a href="/contact/" class="hero-cta">Book a 30-minute call with Dan</a>
-          <a href="#story" class="hero-cta-secondary">Watch Just Checking In &rarr;</a>
+          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="hero-cta">Book a 30-minute call with Dan</a>
         </div>
-        <p class="hero-note">Your first call is free. There’s nothing to prepare.</p>
+        <p class="hero-note">The first call is free. No prep needed.</p>
       </div>
 
-      <div class="hero-visual">
-        <MethodDiagram caption="We agree on what to measure with you before we start." />
+      <div class="hero-visual" id="story">
+        <figure>
+          <figcaption>
+            <h2 id="story-title">Just Checking In</h2>
+          </figcaption>
+          <video controls playsinline preload="none" width="1920" height="1080" poster="/media/just-checking-in.jpg" aria-label="Just Checking In, an illustrated example">
+            <source src="/media/just-checking-in.mp4" type="video/mp4" />
+            <track kind="captions" src="/media/just-checking-in.en.vtt" srclang="en" label="English" />
+            <p>Just Checking In. How a team keeps a promise to a customer while the owner is in a meeting. <a href="/media/just-checking-in.mp4">Download the video (MP4)</a>.</p>
+          </video>
+          <p class="filmcredit">1 min 17 sec &middot; An illustrated story with fictional characters.</p>
+          <details class="transcript" id="story-transcript">
+            <summary>Read the transcript</summary>
+            <div class="transcript-body">
+              {transcript.map((line) => line.startsWith('[') ? <p class="transcript-scene">{line}</p> : <p>{line}</p>)}
+            </div>
+          </details>
+        </figure>
       </div>
     </div>
     <div class="section-divider" aria-hidden="true"></div>
   </section>
 
-  <!-- 1b. Film -->
-  <section id="story" aria-labelledby="story-title">
-    <figure>
-      <figcaption>
-        <h2 id="story-title">Just Checking In</h2>
-        <p>Who remembers when a customer is waiting for an answer?</p>
-      </figcaption>
-      <video controls playsinline preload="none" width="1920" height="1080" poster="/media/just-checking-in.jpg" aria-label="Just Checking In, an illustrated example">
-        <source src="/media/just-checking-in.mp4" type="video/mp4" />
-        <track kind="captions" src="/media/just-checking-in.en.vtt" srclang="en" label="English" />
-        <p>Just Checking In. How a team keeps a promise to a customer while the owner is in a meeting. <a href="/media/just-checking-in.mp4">Download the video (MP4)</a>.</p>
-      </video>
-      <div class="filmfoot">
-        <p class="filmcredit">1 min 17 sec &middot; An illustrated story with fictional characters.</p>
-        <a class="text-link" href="/contact/">Book a 30-minute call with Dan &rarr;</a>
-      </div>
-      <details class="transcript" id="story-transcript">
-        <summary>Read the transcript</summary>
-        <div class="transcript-body">
-          {transcript.map((line) => line.startsWith('[') ? <p class="transcript-scene">{line}</p> : <p>{line}</p>)}
-        </div>
-      </details>
-    </figure>
-  </section>
-
-  <!-- 2. Problem and objective -->
-  <section class="kinds reveal">
+  <!-- 2. Two owner paths -->
+  <section class="solutions reveal" aria-labelledby="paths-title">
     <div class="wrap">
-      <p class="kicker">What we work on</p>
-      <h2 class="section-title section-title-wide">Something that keeps going wrong, or something you want to build.</h2>
-      <div class="kinds-grid">
-        <div class="kind kind-wrong">
-          <h3>When something keeps going wrong</h3>
-          <ul>
-            {goingWrong.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
-        <div class="kind kind-next">
-          <h3>When you want to do something new</h3>
-          <ul>
-            {comingNext.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
-      </div>
+      <p class="kicker">Who we help</p>
+      <h2 class="section-title" id="paths-title">Where does the work get stuck?</h2>
+      <p class="section-lead">We usually work with service businesses with 5 to 50 employees and $1 million to $5 million or more in annual sales. You can also work with Dan one-on-one.</p>
+      <ul class="offerings">
+        {paths.map((o) => (
+          <li class={`offering offering-${o.key}`}>
+            <p class="offering-tag">{o.tag}</p>
+            <h3>{o.name}</h3>
+            <p>{o.body}</p>
+            <a href={o.href} class="offering-link">{o.cta} &rarr;</a>
+          </li>
+        ))}
+      </ul>
+      <a href="/who-we-help/" class="text-link paths-more">Find an example in your line of work &rarr;</a>
     </div>
   </section>
 
-  <!-- 3. Cost -->
-  <section class="cost reveal">
-    <div class="wrap cost-grid">
-      <div>
-        <p class="kicker">What it costs</p>
-        <h2 class="section-title">Put a number on it before you decide anything.</h2>
-      </div>
-      <div class="cost-example">
-        <p class="cost-sentence">Ten hours a week of paperwork at $25 an hour is <strong>$12,900 a year</strong>.</p>
-        <p class="cost-note">An example from our calculator. It counts only admin time, so it leaves out late payments and work you never got. Enter your own hours and rate.</p>
-        <a href="/calculator/" class="text-link">Open the calculator &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Results: renders only approved entries -->
+  <!-- Results: renders only approved entries -->
   {results.length > 0 && (
     <section class="results reveal">
       <div class="wrap">
@@ -240,66 +168,7 @@ const video = {
     </section>
   )}
 
-  <!-- 5. Approach -->
-  <section class="approach reveal">
-    <div class="wrap">
-      <p class="kicker">How we work</p>
-      <h2 class="section-title">We agree what success looks like before we build anything.</h2>
-      <ol class="steps">
-        {steps.map((s, i) => (
-          <li class="step">
-            <span class="step-num" aria-hidden="true">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="accountable">
-        <div>
-          <h3>What we are accountable for</h3>
-          <p>Delivering what we agreed and telling you honestly what happened. We do not promise revenue or outcomes that depend on things outside our control.</p>
-          <a href="/how-we-work/" class="text-link text-link-light">See the full process &rarr;</a>
-        </div>
-        <ul class="accountable-points">
-          <li><strong>Written first.</strong> The problem, the measures, and what success looks like.</li>
-          <li><strong>A starting point.</strong> Where you are today, recorded where it can be measured.</li>
-          <li><strong>An honest answer.</strong> What changed, what didn’t and what we’d do about it.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Ways we work -->
-  <section class="solutions reveal">
-    <div class="wrap">
-      <p class="kicker">Our services</p>
-      <h2 class="section-title">Who would you like us to work with?</h2>
-      <p class="section-lead">Our 90-day program can involve the people who work for you, or it can be just you and Dan.</p>
-      <ul class="offerings">
-        {offerings.map((o) => (
-          <li class={`offering offering-${o.key}`}>
-            <p class="offering-tag">{o.tag}</p>
-            <h3>{o.name}</h3>
-            {o.lead && <p class="offering-lead">{o.lead}</p>}
-            <p>{o.body}</p>
-            <a href={o.href} class="offering-link">{o.cta} &rarr;</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 7. Who we work with -->
-  <section class="industries reveal">
-    <div class="wrap industries-inner">
-      <h2>Who we work with</h2>
-      <ul class="industry-list">
-        {audiences.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 8. FAQ -->
+  <!-- 3. FAQ -->
   <section class="faq reveal">
     <div class="faq-inner">
       <h2 class="faq-heading">Questions owners usually ask</h2>
@@ -310,33 +179,19 @@ const video = {
               <span class="faq-q">{faq.q}</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
-            <p class="faq-a">{faq.a}</p>
+            <div class="faq-a">
+              <p>{faq.a}</p>
+              {faq.href && <a href={faq.href} class="text-link">{faq.link} &rarr;</a>}
+            </div>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 9. Operations Notes preview -->
-  {latestNote && (
-    <section class="notes" aria-labelledby="notes-title">
-      <div class="notes-inner">
-        <div class="notes-label">
-          <h2 id="notes-title">Operations Notes</h2>
-          <a href="/insights/" class="notes-all">All notes &rarr;</a>
-        </div>
-        <div class="notes-item">
-          <h3><a href={`/insights/${latestNote.id}/`}>{latestNote.data.title}</a></h3>
-          <p>{latestNote.data.dek}</p>
-          <a href={`/insights/${latestNote.id}/`} class="notes-read">Read the note<span class="sr-only">: {latestNote.data.title}</span> &rarr;</a>
-        </div>
-      </div>
-    </section>
-  )}
-
   <CTAStrip
-    headline="30 minutes. No pitch. Just a conversation about how your business runs."
-    buttonText="Book a 30-minute call with Dan"
+    headline="What did you have to finish yourself this week?"
+    sub="Tell Dan about the last time it happened. He’ll help you decide whether it’s worth a closer look."
   />
 </Base>
 
@@ -385,8 +240,6 @@ const video = {
     max-width: 20ch;
   }
 
-  .section-title-wide { max-width: 28ch; }
-
   .section-lead {
     font-size: var(--text-lead);
     color: var(--color-text-secondary);
@@ -404,13 +257,7 @@ const video = {
 
   .text-link:hover { text-decoration: underline; }
 
-  .text-link-light { color: var(--color-teal-light); }
-  .text-link-light:hover { color: var(--color-white); }
-
-  section.kinds,
-  section.cost,
   section.results,
-  section.approach,
   section.solutions {
     padding: var(--space-12) 0;
   }
@@ -459,7 +306,7 @@ const video = {
     margin: 0 auto;
     padding: 0 var(--space-3);
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-8);
     align-items: center;
   }
@@ -477,14 +324,14 @@ const video = {
   .hero-headline {
     font-family: var(--font-heading);
     font-weight: var(--font-weight-heading);
-    font-size: var(--text-display);
-    line-height: 1.02;
+    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+    line-height: 1.05;
     letter-spacing: var(--tracking-display);
     color: var(--color-white);
+    text-wrap: balance;
   }
 
-  .hero-line { display: block; }
-  .hero-line-accent { color: var(--color-teal-light); }
+  .hero-accent { color: var(--color-teal-light); }
 
   .hero-sub {
     font-size: var(--text-lead);
@@ -541,24 +388,6 @@ const video = {
     outline-offset: 3px;
   }
 
-  .hero-cta-secondary {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading-medium);
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.88);
-  }
-
-  .hero-cta-secondary:hover {
-    color: var(--color-white);
-    text-decoration: underline;
-  }
-
-  .hero-cta-secondary:focus-visible {
-    outline: 3px solid var(--color-teal-light);
-    outline-offset: 3px;
-    border-radius: var(--radius);
-  }
-
   .hero-note {
     font-family: var(--font-heading);
     font-size: 0.875rem;
@@ -578,133 +407,41 @@ const video = {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 56h1440V28c-240 24-480 24-720 12C480 28 240 4 0 28z' fill='%23F7F5F2'/%3E%3C/svg%3E");
   }
 
-  /* 1b. Film */
-  #story {
-    background: var(--color-warm-white-alt);
-    padding: clamp(40px, 5.7vw, 76px) 0 clamp(36px, 4.5vw, 60px);
-    scroll-margin-top: 72px;
-  }
-  #story figure { max-width: 1008px; margin: 0 auto; padding: 0 var(--space-3); }
-  #story figcaption {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-3);
-    margin-bottom: var(--space-3);
-  }
+  /* 1b. Film, inside the hero */
+  #story { scroll-margin-top: 88px; }
+  #story figure { margin: 0; }
+  #story figcaption { margin-bottom: var(--space-2); }
   #story h2 {
-    color: var(--color-navy);
+    color: var(--color-white);
     font-family: var(--font-heading);
-    font-size: var(--text-h2);
+    font-size: 1.25rem;
     font-weight: var(--font-weight-heading);
     letter-spacing: var(--tracking-heading);
-    line-height: 1.1;
+    line-height: 1.2;
   }
-  #story figcaption p { color: #4e4c47; line-height: 1.45; font-size: 1rem; }
   #story video {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: contain;
-    background: var(--color-navy);
+    background: #000;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
   }
-  #story .filmfoot {
-    margin-top: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  #story .filmfoot .text-link { font-size: 1rem; }
-  #story .filmcredit { font-family: var(--font-body); font-size: 0.86rem; color: var(--color-text-secondary); }
-  .transcript { margin-top: var(--space-2); border-top: 1px solid var(--color-border); padding-top: var(--space-2); }
+  #story .filmcredit { margin-top: 12px; font-family: var(--font-body); font-size: 0.875rem; color: var(--color-ink-on-dark); }
+  .transcript { margin-top: var(--space-2); border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: var(--space-2); }
   .transcript summary {
     cursor: pointer;
     font-family: var(--font-heading);
     font-weight: var(--font-weight-heading-medium);
     font-size: 0.9375rem;
-    color: var(--color-deep-teal);
+    color: var(--color-teal-light);
   }
-  .transcript summary:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; border-radius: var(--radius); }
+  .transcript summary:focus-visible { outline: 3px solid var(--color-teal-light); outline-offset: 3px; border-radius: var(--radius); }
   .transcript-body { max-width: 68ch; padding-top: var(--space-2); }
-  .transcript-body p { font-size: 1rem; line-height: 1.6; margin-bottom: var(--space-2); }
-  .transcript-body .transcript-scene { font-style: italic; color: var(--color-text-secondary); }
-
-  @media (min-width: 921px) and (max-height: 820px) {
-    #story { padding-top: 36px; }
-    #story figure { max-width: clamp(680px, calc(177.778svh - 380px), 1008px); }
-  }
-  @media (max-width: 920px) {
-    #story figcaption { display: block; margin-bottom: var(--space-2); }
-    #story h2 { margin-bottom: 10px; }
-  }
-  @media (max-width: 600px) {
-    #story figure { padding: 0; }
-    #story figcaption, #story .filmfoot, .transcript { padding-left: 20px; padding-right: 20px; }
-  }
-
-  /* 2. Problem and objective */
-  .kinds { background: var(--color-warm-white); }
-
-  .kinds-grid {
-    margin-top: var(--space-5);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-  }
-
-  .kind { border-top: 3px solid var(--color-navy); padding-top: var(--space-3); }
-  .kind-wrong { border-top-color: var(--color-teal); }
-
-  .kind h3 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.25rem;
-    color: var(--color-navy);
-    margin-bottom: var(--space-1);
-  }
-
-  .kind ul { list-style: none; }
-
-  .kind li {
-    font-size: 1.125rem;
-    line-height: 1.55;
-    padding: var(--space-2) 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .kind li:last-child { border-bottom: none; }
-
-  /* 3. Cost */
-  .cost { background: var(--color-warm-white-alt); }
-
-  .cost-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: var(--space-8);
-    align-items: center;
-  }
-
-  .cost-sentence {
-    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
-    line-height: 1.3;
-    color: var(--color-navy);
-  }
-
-  .cost-sentence strong {
-    font-weight: var(--font-weight-body-semibold);
-    color: var(--color-deep-teal);
-    white-space: nowrap;
-  }
-
-  .cost-note {
-    margin: var(--space-2) 0 var(--space-2);
-    font-size: 1rem;
-    color: var(--color-text-secondary);
-    max-width: 52ch;
-  }
+  .transcript-body p { font-size: 1rem; line-height: 1.6; margin-bottom: var(--space-2); color: var(--color-ink-on-dark); }
+  .transcript-body .transcript-scene { font-style: italic; color: rgba(255, 255, 255, 0.7); }
 
   /* 4. Results */
   .results { background: var(--color-white); }
@@ -733,88 +470,14 @@ const video = {
 
   .result-attr span { font-weight: 400; color: var(--color-text-secondary); }
 
-  /* 5. Approach */
-  .approach { background: var(--color-warm-white); }
-
-  .steps {
-    list-style: none;
-    margin-top: var(--space-5);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-3);
-  }
-
-  .step {
-    border-top: 1px solid var(--color-border);
-    padding-top: var(--space-2);
-  }
-
-  .step-num {
-    display: block;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 2.75rem;
-    line-height: 1;
-    color: var(--color-teal);
-    margin-bottom: var(--space-2);
-  }
-
-  .step h3 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.125rem;
-    color: var(--color-navy);
-    margin-bottom: var(--space-1);
-  }
-
-  .step p { font-size: 1rem; line-height: 1.55; color: var(--color-text); }
-
-  .accountable {
-    margin-top: var(--space-8);
-    padding: var(--space-5);
-    background: var(--color-navy);
-    border-radius: var(--radius-lg);
-    color: var(--color-ink-on-dark);
-  }
-
-  .accountable {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-5);
-    align-items: start;
-  }
-
-  .accountable-points { list-style: none; }
-
-  .accountable-points li {
-    font-size: 1rem;
-    line-height: 1.5;
-    padding: var(--space-1) 0 var(--space-1) var(--space-2);
-    border-left: 2px solid var(--color-teal);
-    margin-bottom: var(--space-2);
-  }
-
-  .accountable-points li:last-child { margin-bottom: 0; }
-  .accountable-points strong { color: var(--color-white); font-weight: var(--font-weight-body-semibold); }
-
-  .accountable h3 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.25rem;
-    color: var(--color-white);
-    margin-bottom: var(--space-1);
-  }
-
-  .accountable p { max-width: 62ch; font-size: 1.0625rem; margin-bottom: var(--space-2); }
-
-  /* 6. Ways we work */
+  /* 2. Owner paths */
   .solutions { background: var(--color-warm-white-alt); }
 
   .offerings {
     list-style: none;
     margin-top: var(--space-5);
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
   }
 
@@ -828,9 +491,9 @@ const video = {
     box-shadow: var(--shadow-sm);
   }
 
-  .offering-systems { border-top: 4px solid var(--color-teal); box-shadow: var(--shadow-md); }
+  .offering-team { border-top: 4px solid var(--color-teal); box-shadow: var(--shadow-md); }
 
-  .offering-concierge {
+  .offering-individual {
     border-color: rgba(42, 125, 110, 0.45);
     border-left: 4px solid var(--color-teal);
   }
@@ -854,14 +517,7 @@ const video = {
     margin-bottom: var(--space-1);
   }
 
-  .offering-lead {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading-medium);
-    color: var(--color-deep-teal);
-    margin-bottom: var(--space-1);
-  }
-
-  .offering p:not(.offering-tag):not(.offering-lead) { font-size: 1rem; line-height: 1.55; margin-bottom: var(--space-2); }
+  .offering p:not(.offering-tag) { font-size: 1rem; line-height: 1.55; margin-bottom: var(--space-2); }
 
   .offering-link {
     margin-top: auto;
@@ -872,84 +528,6 @@ const video = {
   }
 
   .offering-link:hover { text-decoration: underline; }
-
-  /* 7. Industries */
-  .industries { background: var(--color-warm-white); padding: var(--space-8) 0; }
-
-  .industries-inner {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-5);
-    flex-wrap: wrap;
-  }
-
-  .industries h2 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.125rem;
-    color: var(--color-navy);
-  }
-
-  .industry-list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-  }
-
-  .industry-list a {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading-medium);
-    font-size: 1rem;
-    color: var(--color-deep-teal);
-    border-bottom: 1px solid rgba(31, 95, 83, 0.35);
-  }
-
-  .industry-list a:hover { border-bottom-color: var(--color-deep-teal); }
-
-  /* 9. Operations Notes preview */
-  .notes { background: var(--color-warm-white); padding: var(--space-8) 0; }
-
-  .notes-inner {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 var(--space-3);
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
-    gap: var(--space-5);
-    border-top: 3px solid var(--color-navy);
-    padding-top: var(--space-3);
-  }
-
-  .notes-label h2 {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading);
-    font-size: 1.125rem;
-    color: var(--color-navy);
-    margin-bottom: var(--space-1);
-  }
-
-  .notes-all,
-  .notes-read {
-    font-family: var(--font-heading);
-    font-weight: var(--font-weight-heading-medium);
-    font-size: 1rem;
-    color: var(--color-deep-teal);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .notes-item h3 { font-size: 1.5rem; letter-spacing: var(--tracking-heading); line-height: 1.25; margin: 0 0 var(--space-1); }
-  .notes-item h3 a { color: var(--color-navy); }
-  .notes-item h3 a:hover { color: var(--color-deep-teal); text-decoration: underline; }
-  .notes-item p { font-size: 1.125rem; line-height: 1.55; color: var(--color-text-secondary); margin: 0 0 var(--space-2); max-width: 46ch; }
-
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  @media (max-width: 768px) {
-    .notes { padding: var(--space-5) 0; }
-    .notes-inner { grid-template-columns: 1fr; gap: var(--space-2); }
-  }
 
   /* 8. FAQ */
   .faq {
@@ -1051,6 +629,10 @@ const video = {
     padding: 0 var(--space-3) var(--space-3);
   }
 
+  .faq-a .text-link { margin-top: var(--space-1); }
+
+  .paths-more { margin-top: var(--space-5); }
+
   .faq-item summary:focus-visible {
     outline: 3px solid var(--color-teal);
     outline-offset: -3px;
@@ -1062,31 +644,17 @@ const video = {
       gap: var(--space-5);
     }
 
-    .hero-visual { max-width: 460px; }
-
-    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .offerings { grid-template-columns: 1fr; }
-    .cost-grid { grid-template-columns: 1fr; gap: var(--space-3); }
   }
 
   @media (max-width: 768px) {
     .hero { padding: var(--space-8) 0 calc(var(--space-8) + var(--space-5)); }
 
-    section.kinds,
-    section.cost,
     section.results,
-    section.approach,
     section.solutions,
     .faq { padding: var(--space-8) 0; }
 
-    .kinds-grid { grid-template-columns: 1fr; gap: var(--space-5); }
-    .kind li { font-size: 1.0625rem; }
-
     .hero-cta { width: 100%; text-align: center; }
-
-    .steps { grid-template-columns: 1fr; }
-
-    .accountable { padding: var(--space-3); grid-template-columns: 1fr; gap: var(--space-3); }
   }
 
   @media (prefers-reduced-motion: reduce) {

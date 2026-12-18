@@ -11,6 +11,11 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Anchor targets land below the sticky nav. */
+[id] {
+  scroll-margin-top: 94px;
+}
+
 body {
   font-family: var(--font-body);
   font-weight: var(--font-weight-body);

@@ -1,46 +1,58 @@
 {
   "/": {
-    "title": "Business Improvement Consulting | Standard Method Group",
-    "description": "Business improvement consultancy in Pinellas County. We find what is costing you time, money, or growth, then design and build the fix. Free 30-minute call."
+    "title": "Operations & AI Consulting in Tampa Bay | Standard Method Group",
+    "description": "See how Dan Rockhold helps service businesses improve customer follow-up and day-to-day operations. Work with your team or one-on-one."
   },
-  "/how-we-work": {
-    "title": "How We Work | Standard Method Group",
-    "description": "From discovery call to working engagement, here's what happens when you reach out to Standard Method Group. Clear scope, agreed expectations, no jargon."
+  "/services": {
+    "title": "Business Operations & AI Services | Standard Method Group",
+    "description": "Start with a free call. See what a paid operations assessment covers and how a 90-day program works for teams and individual owners."
+  },
+  "/services/ai-concierge": {
+    "title": "90-Day AI Enablement for Owners & Teams | Standard Method Group",
+    "description": "Build and test an AI assistant on work you already do. Compare eight team sessions with six one-on-one sessions over 90 days."
+  },
+  "/services/websites": {
+    "title": "Websites for Service Businesses | Standard Method Group",
+    "description": "See how SMG plans and builds websites that help customers understand your services and give you the details you need to reply."
   },
   "/who-we-help": {
-    "title": "Who We Help | Standard Method Group",
-    "description": "If your business runs on repetitive processes and manual handoffs, Standard Method Group can help. See what that looks like in trades, marine, property management, and more."
+    "title": "Who We Help in Tampa Bay | Standard Method Group",
+    "description": "Explore examples for trades, real estate, property management and independent owners. See where SMG can help with scheduling, paperwork and follow-up."
+  },
+  "/how-we-work": {
+    "title": "How an SMG Engagement Works | Standard Method Group",
+    "description": "What happens after a free call with Dan? Learn how we assess the work, test changes over 90 days and check what improved."
   },
   "/about": {
-    "title": "About | Standard Method Group",
-    "description": "Standard Method Group is a one-person operations consultancy founded by Dan Rockhold in Pinellas County, FL. Local, hands-on, and built for small business."
+    "title": "Dan Rockhold, Founder | Standard Method Group",
+    "description": "Meet Dan Rockhold, the Pinellas County operations consultant who works directly with Tampa Bay business owners and their teams."
   },
   "/contact": {
-    "title": "Contact | Standard Method Group",
-    "description": "Start a conversation with Standard Method Group. Free 30-minute discovery call. Email or fill out the form."
+    "title": "Book a Call with Dan Rockhold | Standard Method Group",
+    "description": "Book a free 30-minute call with Dan or email him directly. Bring one example of work that still has to go through you."
   },
   "/calculator": {
-    "title": "Operations Cost Calculator | Standard Method Group",
-    "description": "See how much time and money your business spends on repetitive admin work, and what you could get back. Free calculator from Standard Method Group."
+    "title": "Manual Work & Missed Inquiry Calculator | Standard Method Group",
+    "description": "Estimate the value of time spent on administrative work and the potential cost of missed inquiries using your own hours, rates and margins."
+  },
+  "/insights": {
+    "title": "Operations Notes for Business Owners | Standard Method Group",
+    "description": "Read Dan Rockhold’s practical notes on customer inquiries, follow-up and making better use of the tools your team already has."
+  },
+  "/insights/your-business-doesnt-need-more-software": {
+    "title": "Does Your Business Need More Software? | Standard Method Group",
+    "description": "Before buying another subscription, check where work gets stuck and whether the tools you already use could solve the problem."
+  },
+  "/insights/your-business-might-be-losing-customers": {
+    "title": "How to Check Your Customer Follow-Up | Standard Method Group",
+    "description": "Follow your last five inquiries from the first message to the reply. Find where a customer had to wait and decide who should follow up."
+  },
+  "/privacy": {
+    "title": "Privacy Policy | Standard Method Group",
+    "description": "Read how Standard Method Group handles information collected through this website and how to contact us about privacy."
   },
   "/never-miss-a-call": {
     "title": "Call Coverage | Standard Method Group",
     "description": "Call coverage is one operational solution we may recommend. See how we start with the problem and choose the fix."
-  },
-  "/services": {
-    "title": "Business Improvement Services | Standard Method Group",
-    "description": "Business improvement for service businesses in Pinellas County: process and systems work, an ongoing AI Concierge relationship, and website development."
-  },
-  "/services/ai-concierge": {
-    "title": "AI Concierge for Business Owners | Standard Method Group",
-    "description": "Ongoing AI and automation advisory for business owners: an assessment, a 90-day roadmap, two working sessions a month, and practical help. Book a call."
-  },
-  "/services/websites": {
-    "title": "Custom Websites for Service Businesses | Standard Method Group",
-    "description": "Custom websites for service businesses: fast, professional, and easy to contact. Build and hand off, or let SMG take care of it after launch."
-  },
-  "/insights": {
-    "title": "Operations Notes | Standard Method Group",
-    "description": "Practical writing for service-business owners on how work gets done, where it gets stuck, and when technology actually helps. From Standard Method Group."
   }
 }

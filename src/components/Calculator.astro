@@ -1,10 +1,12 @@
 ---
-// Missed-enquiry model defaults. These are placeholders the visitor replaces, not industry data.
+import { adminCost, missedInquiries, money, DEFAULT_RATE } from '../lib/calculator';
+
+// Defaults are placeholders the visitor replaces, not industry data.
+const admin = { hours: 10, rate: DEFAULT_RATE };
 const lead = { perWeek: 5, shareLost: 50, closeRate: 30, jobValue: 2500, margin: 20 };
-const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
-const leadJobs = lead.perWeek * 52 * (lead.shareLost / 100) * (lead.closeRate / 100);
-const leadRevenue = leadJobs * lead.jobValue;
-const leadProfit = leadRevenue * (lead.margin / 100);
+const a = adminCost(admin.hours, admin.rate);
+const l = missedInquiries(lead.perWeek, lead.shareLost, lead.closeRate, lead.jobValue, lead.margin);
+const presets = [20, 25, 30, 35, 40];
 ---
 
 <section class="calc-section reveal">
@@ -15,8 +17,8 @@ const leadProfit = leadRevenue * (lead.margin / 100);
         <label for="hours">Hours per week spent on paperwork, status updates, and chasing information</label>
         <p class="input-hint">Think: filing, reporting, following up, re-entering data, compiling numbers someone already has</p>
         <div class="slider-row">
-          <input type="range" id="hours" min="2" max="40" value="10" step="1" />
-          <output for="hours" class="slider-value" id="hours-value">10 hrs</output>
+          <input type="range" id="hours" min="0" max="40" value={admin.hours} step="1" />
+          <output for="hours" class="slider-value" id="hours-value">{a.hours} hrs</output>
         </div>
       </div>
 
@@ -24,17 +26,15 @@ const leadProfit = leadRevenue * (lead.margin / 100);
         <label for="rate">What that time costs per hour</label>
         <p class="input-hint">The hourly rate of the person doing this work: you, your office manager, or whoever it falls to</p>
         <div class="rate-presets">
-          <button class="rate-btn" data-rate="20">$20</button>
-          <button class="rate-btn active" data-rate="25">$25</button>
-          <button class="rate-btn" data-rate="30">$30</button>
-          <button class="rate-btn" data-rate="35">$35</button>
-          <button class="rate-btn" data-rate="40">$40</button>
+          {presets.map((p) => (
+            <button type="button" class:list={['rate-btn', { active: p === admin.rate }]} data-rate={p} aria-pressed={String(p === admin.rate)}>${p}</button>
+          ))}
         </div>
         <div class="rate-custom">
           <span>or enter your own:</span>
           <div class="custom-rate-wrap">
             <span class="dollar-sign">$</span>
-            <input type="number" id="rate" min="15" max="300" value="25" />
+            <input type="number" id="rate" min="0" max="300" value={admin.rate} />
           </div>
         </div>
       </div>
@@ -45,34 +45,34 @@ const leadProfit = leadRevenue * (lead.margin / 100);
 
       <div class="result-headline">
         <span class="result-headline-label">Annual cost</span>
-        <span class="result-headline-number" id="annual-cost">$12,900</span>
+        <span class="result-headline-number" id="annual-cost">{money(a.annualCost)}</span>
         <span class="result-headline-sub">in time spent on work a system could handle</span>
       </div>
 
       <div class="result-grid">
         <div class="result-stat">
-          <span class="result-number" id="monthly-hours">43</span>
+          <span class="result-number" id="monthly-hours">{a.monthlyHours}</span>
           <span class="result-label">Monthly hours on admin</span>
         </div>
         <div class="result-stat">
-          <span class="result-number" id="monthly-cost">$1,075</span>
+          <span class="result-number" id="monthly-cost">{money(a.monthlyCost)}</span>
           <span class="result-label">Monthly cost</span>
         </div>
       </div>
 
       <div class="result-recovery">
         <h2>What recovering part of it could mean</h2>
-        <p class="recovery-text">If a fix recovered 40 to 50% of this time, that would be <strong id="recovery-low">17</strong> to <strong id="recovery-high">22</strong> hours per month, roughly <strong id="savings-low">$430</strong> to <strong id="savings-high">$538</strong>. That range is an assumption for illustration. The real figure depends on the work.</p>
-        <p class="recovery-annual">Over a year, that is <strong id="annual-low">$5,160</strong> to <strong id="annual-high">$6,456</strong> in time returned to you or your team.</p>
+        <p class="recovery-text">If a fix recovered 40 to 50% of this time, that would be <strong id="recovery-low">{a.low.hours}</strong> to <strong id="recovery-high">{a.high.hours}</strong> hours per month, roughly <strong id="savings-low">{money(a.low.monthly)}</strong> to <strong id="savings-high">{money(a.high.monthly)}</strong>. That range is an assumption for illustration. The real figure depends on the work.</p>
+        <p class="recovery-annual">Over a year, that is <strong id="annual-low">{money(a.low.annual)}</strong> to <strong id="annual-high">{money(a.high.annual)}</strong> in time returned to you or your team.</p>
       </div>
     </div>
   </div>
 
   <div class="calc-inner calc-inner-lead">
     <div class="calc-inputs">
-      <span class="calc-card-label">Missed enquiries</span>
+      <span class="calc-card-label">Missed inquiries</span>
       <div class="input-group">
-        <label for="missed">Enquiries you miss or answer late, per week</label>
+        <label for="missed">Inquiries you miss or answer late, per week</label>
         <p class="input-hint">Calls that go to voicemail, messages answered a day later, quote requests that stall</p>
         <div class="slider-row">
           <input type="range" id="missed" min="0" max="40" value={lead.perWeek} step="1" />
@@ -88,7 +88,7 @@ const leadProfit = leadRevenue * (lead.margin / 100);
         </div>
       </div>
       <div class="input-group">
-        <label for="close">Share of enquiries you normally turn into a job</label>
+        <label for="close">Share of inquiries you normally turn into a job</label>
         <div class="slider-row">
           <input type="range" id="close" min="5" max="80" value={lead.closeRate} step="5" />
           <output for="close" class="slider-value" id="close-value">{lead.closeRate}%</output>
@@ -114,18 +114,18 @@ const leadProfit = leadRevenue * (lead.margin / 100);
       <span class="calc-card-label calc-card-label-light">What that could add up to</span>
       <div class="result-headline">
         <span class="result-headline-label">Potential revenue per year</span>
-        <span class="result-headline-number" id="lead-revenue">{fmt(leadRevenue)}</span>
-        <span class="result-headline-sub">from <strong id="lead-jobs">{Math.round(leadJobs)}</strong> jobs you may be losing</span>
+        <span class="result-headline-number" id="lead-revenue">{money(l.revenue)}</span>
+        <span class="result-headline-sub">from <strong id="lead-jobs">{Math.round(l.jobs)}</strong> jobs you may be losing</span>
       </div>
       <div class="result-grid">
         <div class="result-stat">
-          <span class="result-number" id="lead-profit">{fmt(leadProfit)}</span>
+          <span class="result-number" id="lead-profit">{money(l.profit)}</span>
           <span class="result-label">Estimated profit on that revenue</span>
         </div>
       </div>
       <div class="result-recovery">
         <h2>How to read this</h2>
-        <p class="recovery-text">This is an estimate built from the numbers you entered. The starting values are placeholders, not industry data. It shows revenue you may be missing, not what a fix would recover: some callers would have called back, and not every job is won.</p>
+        <p class="recovery-text">The starting figures are examples. We estimate monthly hours using 4.33 weeks, then round to the nearest hour. You can put a value on the time you might get back, but the money you save depends on what changes. Treat missed inquiries separately. Some customers would have called back.</p>
       </div>
     </div>
   </div>
@@ -135,104 +135,64 @@ const leadProfit = leadRevenue * (lead.margin / 100);
     <div class="calc-lead-inner">
       <h2>Want to talk through these numbers?</h2>
       <p>Book a 30-minute conversation and we'll walk through what's realistic for your business.</p>
-      <a href="https://calendar.app.google/hH5ewNekVCHFKrcc9" target="_blank" rel="noopener" class="lead-book">Book a discovery conversation</a>
+      <a href="/contact/" class="lead-book">Talk through your numbers</a>
       <p class="lead-alt">or email your results to <a href="mailto:dan@standardmethodgroup.com">dan@standardmethodgroup.com</a></p>
     </div>
   </div>
 </section>
 
 <script>
+  import { adminCost, missedInquiries, money, parseRate, nonNegative } from '../lib/calculator';
+
   // Re-run on every page: ClientRouter swaps the DOM without reloading scripts.
   document.addEventListener('astro:page-load', () => {
-    const hoursSlider = document.getElementById('hours') as HTMLInputElement;
-    const rateInput = document.getElementById('rate') as HTMLInputElement;
-    const rateBtns = document.querySelectorAll('.rate-btn');
-    if (!hoursSlider) return; // script persists after navigating away from the calculator
-
-    function formatCurrency(n: number): string {
-      return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
-    }
+    const input = (id: string) => document.getElementById(id) as HTMLInputElement | null;
+    const set = (id: string, text: string | number) => { const e = document.getElementById(id); if (e) e.textContent = String(text); };
+    const hours = input('hours'), rate = input('rate');
+    if (!hours || !rate) return; // script persists after navigating away from the calculator
+    const rateBtns = document.querySelectorAll<HTMLButtonElement>('.rate-btn');
 
     function calculate() {
-      const hours = parseFloat(hoursSlider.value);
-      const rate = parseFloat(rateInput.value) || 25;
-
-      const monthlyHours = Math.round(hours * 4.33);
-      const monthlyCost = monthlyHours * rate;
-      const annualCost = monthlyCost * 12;
-
-      const recoveryLowPct = 0.40;
-      const recoveryHighPct = 0.50;
-
-      const recoveryHoursLow = Math.round(monthlyHours * recoveryLowPct);
-      const recoveryHoursHigh = Math.round(monthlyHours * recoveryHighPct);
-      const savingsLow = Math.round(monthlyCost * recoveryLowPct);
-      const savingsHigh = Math.round(monthlyCost * recoveryHighPct);
-      const annualLow = savingsLow * 12;
-      const annualHigh = savingsHigh * 12;
-
-      // Update display
-      (document.getElementById('hours-value') as HTMLElement).textContent = hours + ' hrs';
-      (document.getElementById('monthly-hours') as HTMLElement).textContent = monthlyHours.toString();
-      (document.getElementById('monthly-cost') as HTMLElement).textContent = formatCurrency(monthlyCost);
-      (document.getElementById('annual-cost') as HTMLElement).textContent = formatCurrency(annualCost);
-      (document.getElementById('recovery-low') as HTMLElement).textContent = recoveryHoursLow.toString();
-      (document.getElementById('recovery-high') as HTMLElement).textContent = recoveryHoursHigh.toString();
-      (document.getElementById('savings-low') as HTMLElement).textContent = formatCurrency(savingsLow);
-      (document.getElementById('savings-high') as HTMLElement).textContent = formatCurrency(savingsHigh);
-      (document.getElementById('annual-low') as HTMLElement).textContent = formatCurrency(annualLow);
-      (document.getElementById('annual-high') as HTMLElement).textContent = formatCurrency(annualHigh);
-
+      // A typed negative rate is reset to 0 so the field matches what is calculated.
+      if (rate!.value.trim() !== '' && Number(rate!.value) < 0) rate!.value = '0';
+      const r = parseRate(rate!.value);
+      const c = adminCost(Number(hours!.value), r);
+      set('hours-value', c.hours + ' hrs');
+      set('monthly-hours', c.monthlyHours);
+      set('monthly-cost', money(c.monthlyCost));
+      set('annual-cost', money(c.annualCost));
+      set('recovery-low', c.low.hours);
+      set('recovery-high', c.high.hours);
+      set('savings-low', money(c.low.monthly));
+      set('savings-high', money(c.high.monthly));
+      set('annual-low', money(c.low.annual));
+      set('annual-high', money(c.high.annual));
+      rateBtns.forEach((b) => {
+        const on = Number(b.dataset.rate) === r;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
     }
 
-    hoursSlider.addEventListener('input', calculate);
-    rateInput.addEventListener('input', calculate);
-
-    rateBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        rateBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        rateInput.value = (btn as HTMLElement).dataset.rate || '25';
-        calculate();
-      });
-    });
-
-    // Sync: if user types a custom rate, deselect preset buttons
-    rateInput.addEventListener('input', () => {
-      const val = rateInput.value;
-      rateBtns.forEach(btn => {
-        btn.classList.toggle('active', (btn as HTMLElement).dataset.rate === val);
-      });
-    });
-
-    // Initial calculation
+    hours.addEventListener('input', calculate);
+    rate.addEventListener('input', calculate);
+    rateBtns.forEach((b) => b.addEventListener('click', () => { rate!.value = b.dataset.rate ?? ''; calculate(); }));
     calculate();
-  });
-</script>
 
-<script>
-  // Missed-enquiry model. Same arithmetic as the server-rendered defaults in the frontmatter.
-  document.addEventListener('astro:page-load', () => {
-    const el = (id: string) => document.getElementById(id) as HTMLInputElement | null;
-    const missed = el('missed'), lost = el('lost'), close = el('close'), job = el('jobvalue'), margin = el('margin');
+    // Missed-inquiry model.
+    const missed = input('missed'), lost = input('lost'), close = input('close'), job = input('jobvalue'), margin = input('margin');
     if (!missed || !lost || !close || !job || !margin) return;
-
-    const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
-    const set = (id: string, text: string) => { const e = document.getElementById(id); if (e) e.textContent = text; };
-
     function run() {
-      const jobs = Number(missed!.value) * 52 * (Number(lost!.value) / 100) * (Number(close!.value) / 100);
-      const revenue = jobs * (Number(job!.value) || 0);
-      const profit = revenue * (Number(margin!.value) / 100);
-      set('missed-value', missed!.value);
+      if (job!.value.trim() !== '' && Number(job!.value) < 0) job!.value = '0';
+      const m = missedInquiries(Number(missed!.value), Number(lost!.value), Number(close!.value), Number(job!.value), Number(margin!.value));
+      set('missed-value', nonNegative(Number(missed!.value)));
       set('lost-value', lost!.value + '%');
       set('close-value', close!.value + '%');
       set('margin-value', margin!.value + '%');
-      set('lead-jobs', String(Math.round(jobs)));
-      set('lead-revenue', money(revenue));
-      set('lead-profit', money(profit));
+      set('lead-jobs', Math.round(m.jobs));
+      set('lead-revenue', money(m.revenue));
+      set('lead-profit', money(m.profit));
     }
-
     [missed, lost, close, job, margin].forEach((i) => i!.addEventListener('input', run));
     run();
   });

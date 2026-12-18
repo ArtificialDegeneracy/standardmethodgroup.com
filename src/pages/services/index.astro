@@ -5,33 +5,18 @@ import ImprovementDiagram from '../../components/ImprovementDiagram.astro';
 import CTAStrip from '../../components/CTAStrip.astro';
 
 const expect = [
-  { title: "We get to the bottom of it.", body: "A clear picture of the problem or opportunity, before anyone proposes a solution." },
-  { title: "We agree what success looks like.", body: "What we are aiming for, and how we will know we got there." },
-  { title: "We put it in place.", body: "A redesigned process, connected software, a custom tool, or call coverage where it fits." },
-  { title: "We review and adjust.", body: "A monthly look at progress against what we agreed, and changes as the business changes." },
+  { title: "Pick a recent job.", body: "Who took the call? What did they write down? Where did it go next?" },
+  { title: "Ask the people involved.", body: "The person sending the bill may have a different answer than the person who sold the job." },
+  { title: "Decide what’s worth changing.", body: "We look at what you already own, what could be automated and where a person needs to make the call." },
+  { title: "Get a plan.", body: "You’ll know what we’d do first, why we’d do it and how to tell if it helped. You can put the plan to work yourself." },
 ];
 
 const situations = [
-  {
-    title: "Work gets dropped or runs late",
-    body: "Hours every week, rework, and deadlines that slip.",
-  },
-  {
-    title: "Money is leaking",
-    body: "Slow-paid invoices, undocumented change orders, and work that never gets billed.",
-  },
-  {
-    title: "Customers and enquiries slip away",
-    body: "Jobs won by whoever answered first, and leads that go cold.",
-  },
-  {
-    title: "The business depends on one person",
-    body: "A ceiling on growth, and a problem the day that person is out.",
-  },
-  {
-    title: "You want to do something new",
-    body: "A new service, a better way of working, or an idea you've been meaning to pursue, but no clear place to start.",
-  },
+  { title: "Work gets dropped or runs late", body: "A customer says yes on Friday. The person who does the scheduling finds out on Wednesday." },
+  { title: "Extra work goes unbilled", body: "The crew took care of it. The office billed the original estimate." },
+  { title: "Customer inquiries go unanswered", body: "Two people saw the email. Each thought the other had replied." },
+  { title: "The business depends on one person", body: "You take a few days off and the office still has to call you." },
+  { title: "You want to do something new", body: "A new service, a better way of working, or an idea you've been meaning to pursue, but no clear place to start." },
 ];
 ---
 
@@ -39,9 +24,9 @@ const situations = [
   <ServiceHero
     eyebrow="Services"
     headline="Start with the problem. The right fix follows."
-    sub="Standard Method Group helps service businesses improve how they operate, put practical solutions in place, and pursue what comes next. Most of our work is process and systems improvement. Some owners want an ongoing AI partner, and some need a website that brings in the right work."
-    primaryText="Book a 30-minute call"
-    primaryHref="/contact"
+    sub="A business doing $3 million a year can still depend on the owner remembering what a customer said on Tuesday. We look at what’s landing on your desk and why it keeps coming back."
+    primaryText="Book a 30-minute call with Dan"
+    primaryHref="/contact/"
     note="30 minutes. No pitch, no obligation."
   />
 
@@ -73,9 +58,9 @@ const situations = [
     <div class="featured-texture" aria-hidden="true"></div>
     <div class="sx-wrap featured-grid">
       <div class="featured-copy">
-        <p class="featured-kicker">Our primary service</p>
-        <h2 id="primary-title">Business systems and process improvement</h2>
-        <p class="featured-lead">Bring us a problem or an opportunity. We work out what is going on, then build the fix with you.</p>
+        <p class="featured-kicker">Where we start</p>
+        <h2 id="primary-title">AI &amp; Operations Assessment</h2>
+        <p class="featured-lead">Before we recommend spending money on anything, we’d like to see how the work gets done. Our initial call is free. The assessment is a paid engagement.</p>
         <ol class="expect">
           {expect.map((e, i) => (
             <li>
@@ -85,8 +70,8 @@ const situations = [
           ))}
         </ol>
         <div class="featured-actions">
-          <a href="/contact" class="sx-btn">Book a 30-minute call</a>
-          <a href="/how-we-work" class="featured-link">How an engagement runs &rarr;</a>
+          <a href="/contact/" class="sx-btn">Book a 30-minute call with Dan</a>
+          <a href="/how-we-work/" class="featured-link">How an engagement runs &rarr;</a>
         </div>
       </div>
       <div class="featured-visual">
@@ -98,29 +83,28 @@ const situations = [
   <!-- Supporting offerings -->
   <section class="sx-section sx-section-alt support reveal">
     <div class="sx-wrap">
-      <h2 class="support-title">Two other ways to work with us</h2>
+      <h2 class="support-title">If you’d like us to help put it in place</h2>
       <div class="support-grid">
         <article class="concierge">
-          <p class="tag">Ongoing advisory</p>
-          <h3>AI Concierge</h3>
-          <p class="concierge-line">Your AI partner. Without the full-time hire.</p>
-          <p>An ongoing relationship for business owners who want to adopt AI and automation and make measurable progress, without the time or expertise to work it all out alone. An assessment, a 90-day roadmap, two working sessions a month, and questions answered between them.</p>
-          <a href="/services/ai-concierge" class="concierge-link">See AI Concierge &rarr;</a>
+          <p class="tag">Business &amp; team</p>
+          <h3>90 days with your team</h3>
+          <p>We work alongside the people doing the job. They help us design the change and try it out, including the days when the usual person is out or a customer changes their mind.</p>
+          <a href="/services/ai-concierge/#team" class="concierge-link">See the team program &rarr;</a>
         </article>
         <article class="web">
-          <p class="tag">Secondary service</p>
-          <h3>Website development</h3>
-          <p>A website that helps the right customers find you and captures their enquiry properly, designed around what happens after someone gets in touch.</p>
-          <a href="/services/websites" class="sx-link">See website development &rarr;</a>
+          <p class="tag">Individual owners</p>
+          <h3>90 days one-on-one</h3>
+          <p>You can work directly with Dan on your own business. Bring the tasks you’re still doing after your last appointment. We’ll spend our time together setting up and testing a better way to handle them.</p>
+          <a href="/services/ai-concierge/#individual" class="sx-link">See the individual program &rarr;</a>
         </article>
       </div>
     </div>
   </section>
 
   <CTAStrip
-    headline="Not sure which one fits? Describe what is going on and we will tell you."
-    buttonText="Book a 30-minute call"
-    buttonHref="/contact"
+    headline="What still comes back to you?"
+    buttonText="Book a 30-minute call with Dan"
+    buttonHref="/contact/"
     note="30 minutes. No pitch, no obligation."
   />
 </Base>

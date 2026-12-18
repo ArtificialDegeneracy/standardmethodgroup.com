@@ -3,12 +3,15 @@ const currentPath = new URL(Astro.request.url).pathname.replace(/\/$/, '') || '/
 
 // "Work" joins this list once there is approved case-study content to show.
 const navLinks = [
-  { label: 'Services', href: '/services' },
-  { label: 'How We Work', href: '/how-we-work' },
-  { label: 'Industries', href: '/who-we-help' },
-  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services/' },
+  { label: 'How We Work', href: '/how-we-work/' },
+  { label: 'Who We Help', href: '/who-we-help/' },
+  { label: 'About', href: '/about/' },
 ];
-const isActive = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, '');
+  return currentPath === h || currentPath.startsWith(h + '/');
+};
 ---
 
 <header class="nav">
@@ -27,7 +30,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
           {link.label}
         </a>
       ))}
-      <a href="/contact" class="nav-cta">Book a call</a>
+      <a href="/contact/" class="nav-cta">Book a call</a>
     </nav>
 
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
@@ -47,7 +50,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
           {link.label}
         </a>
       ))}
-      <a href="/contact" class="mobile-cta">Book a call</a>
+      <a href="/contact/" class="mobile-cta">Book a call</a>
     </nav>
   </div>
 </header>

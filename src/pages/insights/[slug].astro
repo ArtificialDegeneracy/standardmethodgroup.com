@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleCTA from '../../components/ArticleCTA.astro';
+import seoData from '../../data/seo.json';
 
 const SITE = 'https://standardmethodgroup.com';
 const DEFAULT_IMAGE = `${SITE}/og-image.png`;
@@ -17,6 +18,10 @@ const { data } = entry;
 const { Content } = await render(entry);
 
 const url = `${SITE}/insights/${entry.id}/`;
+// Page title and description come from seo.json when the article has an entry there.
+const seo = (seoData as Record<string, { title: string; description: string }>)[`/insights/${entry.id}`];
+const pageTitle = seo?.title ?? `${data.title} | Standard Method Group`;
+const pageDescription = seo?.description ?? data.description;
 const words = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 225));
 const dateLabel = (d: Date) => d.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
@@ -31,11 +36,11 @@ const article = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: data.title,
-  description: data.description,
+  description: pageDescription,
   datePublished: data.publishedAt.toISOString(),
   dateModified: (data.updatedAt ?? data.publishedAt).toISOString(),
-  author: { '@type': 'Person', name: data.author },
-  publisher: { '@type': 'Organization', name: 'Standard Method Group', url: SITE },
+  author: { '@type': 'Person', '@id': `${SITE}/about/#dan-rockhold`, name: data.author, url: `${SITE}/about/` },
+  publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Standard Method Group', url: `${SITE}/` },
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   ...(isHttpUrl(image) ? { image: [image] } : {}),
 };
@@ -51,8 +56,8 @@ const breadcrumbs = {
 ---
 
 <Base
-  title={`${data.title} | Standard Method Group`}
-  description={data.description}
+  title={pageTitle}
+  description={pageDescription}
   canonical={url}
   ogType="article"
   ogImage={image}

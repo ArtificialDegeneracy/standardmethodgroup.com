@@ -1,14 +1,16 @@
 ---
 // Illustrative arithmetic only. Always labelled as made-up numbers, never as a client result.
 // Time mode: pass jobs/before/after. Custom mode: pass cells (last one is highlighted) and math.
+// label replaces the default caption when the example needs its own wording. It must still say the figures are made up.
 interface Props {
   jobs?: number;
   before?: number; // minutes per job today
   after?: number; // minutes per job after the fix
   cells?: { label: string; value: string }[];
   math?: string;
+  label?: string;
 }
-const { jobs = 0, before = 0, after = 0, cells, math } = Astro.props;
+const { jobs = 0, before = 0, after = 0, cells, math, label = 'Illustrative example based on hypothetical figures.' } = Astro.props;
 const hoursBefore = (jobs * before) / 60;
 const hoursAfter = (jobs * after) / 60;
 const saved = hoursBefore - hoursAfter;
@@ -22,7 +24,7 @@ const mathText = math ?? `${jobs} jobs × ${before} minutes = ${fmt(hoursBefore)
 ---
 
 <figure class="example">
-  <figcaption class="example-label">Illustrative example based on hypothetical figures.</figcaption>
+  <figcaption class="example-label">{label}</figcaption>
   <dl class="example-calc">
     {items.map((c, i) => (
       <div class:list={['cell', { 'cell-saved': i === items.length - 1 }]}>

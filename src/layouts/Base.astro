@@ -18,9 +18,13 @@ interface Props {
   noindex?: boolean;
   canonical?: string;
   ogType?: string;
-  ogImage?: string;
+  ogImage?: string; // absolute URL of a 1200x630 share image; defaults to the sitewide one
+  ogImageAlt?: string;
   jsonLd?: object[];
 }
+
+// Sitewide share image. public/og-image.png (the earlier one) stays in place for links already shared.
+const DEFAULT_OG_IMAGE = 'https://standardmethodgroup.com/og-business.png';
 
 const pathname = new URL(Astro.request.url).pathname;
 const slug = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
@@ -32,7 +36,8 @@ const {
   noindex = false,
   canonical,
   ogType = 'website',
-  ogImage = 'https://standardmethodgroup.com/og-image.png',
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = ogImage === DEFAULT_OG_IMAGE ? 'Standard Method Group. If you took tomorrow off, what would have to wait?' : undefined,
   jsonLd = [],
 } = Astro.props;
 
@@ -61,6 +66,7 @@ const canonicalUrl = canonical ?? `https://standardmethodgroup.com${slug === '/'
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content={ogType} />
     <meta property="og:image" content={ogImage} />
+    {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Structured Data -->

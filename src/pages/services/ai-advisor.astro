@@ -1,0 +1,426 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import WorkedExample from '../../components/WorkedExample.astro';
+import CTAStrip from '../../components/CTAStrip.astro';
+
+// Driftline Fence & Gate is a made-up company. Every figure on this page comes from one invented
+// sample of ten quotes, and the label below has to stay next to it wherever the example appears.
+const fiction = "Illustration. Driftline Fence & Gate is a fictional company. These are not client results.";
+
+const sample = [
+  { label: "quotes had no follow-up date", value: "7 of 10" },
+  { label: "quote had no estimator assigned", value: "1" },
+  { label: "customers were waiting on Driftline", value: "4" },
+];
+
+const reasons = [
+  { term: "Why", body: "Seven of her ten quotes had no follow-up date and one had no estimator. Those gaps are in how quotes get entered, and the CRM she already pays for can flag them." },
+  { term: "Who owns it", body: "Tasha, the office manager. She keeps the Friday count." },
+  { term: "How to check", body: "Count again on the next ten quotes. If the dates and owners are in place and follow-ups are still late, that’s when the add-on gets a test." },
+];
+
+const danBrings = [
+  "A read on the AI and software changes that touch your work, so you don’t have to follow all of them.",
+  "A written recommendation: what to try, what to skip and why.",
+  "A number to check it against, so you can tell whether the change helped.",
+];
+
+const teamKeeps = [
+  "The decision. You can say no.",
+  "The accounts, the prompts and everything else your team has built.",
+  "The work itself. A person on your team checks every reply before it goes to a customer.",
+];
+
+const steps = [
+  { title: "A free 30-minute call", body: "Walk Dan through the last job that slipped. Renee’s was the cafe that said yes on Sunday night." },
+  { title: "A paid assessment", body: "Dan traces one ordinary job and one exception from start to finish. You get a written plan you can use yourself.", href: "/services/#business-systems", link: "See what the assessment covers" },
+  { title: "90 days with your team or one-on-one", body: "You and your team build the change on real work, test it on the exceptions and learn to run it without Dan in the room.", href: "/services/ai-concierge/", link: "See the 90-day program" },
+  { title: "Ongoing advice", body: "At the day-90 review, Dan asks which decisions you’d still want an outside opinion on. Renee would have three: whether to buy the add-on, what to do when the CRM or ChatGPT changes, and which handoff to fix next. If you have none, the work is finished." },
+];
+
+const separate = [
+  "A new assistant, automation or custom tool",
+  "A connection between two systems",
+  "Ongoing technical upkeep",
+];
+
+const SITE = "https://standardmethodgroup.com";
+const service = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SITE}/services/ai-advisor/#service`,
+  name: "Fractional AI and operations advisor",
+  serviceType: "AI and operations advisory",
+  description: "Part-time, outside advice for owner-led small businesses in Tampa Bay on which AI and software changes to try or skip. Two levels, Strategic AI Advisor and Strategic AI Partner, begin after a 90-day program.",
+  url: `${SITE}/services/ai-advisor/`,
+  provider: { "@id": `${SITE}/#organization` },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Pinellas County, Florida" },
+    { "@type": "Place", name: "Tampa Bay, Florida" },
+  ],
+};
+---
+
+<Base
+  ogImage={`${SITE}/og-advisor.png`}
+  ogImageAlt="Standard Method Group. An outside opinion before you buy more software."
+  jsonLd={[service]}
+>
+  <div class="advisor-hero">
+    <ServiceHero
+      eyebrow="Ongoing advice · Tampa Bay"
+      headline="Fractional AI and operations advisor for Tampa Bay small businesses"
+      sub="For owner-led businesses with 5 to 50 employees. You get a part-time, outside opinion on which AI and software changes to try, which to skip and how to tell if one worked. Your team runs the work and keeps what it builds."
+      primaryText="Book a 30-minute call with Dan"
+      secondaryText="Read a sample recommendation ↓"
+      secondaryHref="#sample"
+      note="Your first call is free. You’ll speak directly with Dan Rockhold."
+    />
+  </div>
+
+  <!-- An owner's example (fictional, labelled) -->
+  <section class="sx-section reveal" id="example">
+    <div class="sx-wrap">
+      <p class="sx-kicker">An owner’s example</p>
+      <h2 class="sx-title">She bought a CRM in March. Her team still asks who to call back.</h2>
+      <p class="fiction-note">{fiction}</p>
+      <div class="example-grid">
+        <div class="story">
+          <p>Renee Castillo owns Driftline Fence &amp; Gate, a 14-person fence and gate installer in Pinellas County. Every morning someone asks her, “Who do I need to call back?” She answers from memory, her texts and a legal pad.</p>
+          <p>Now the CRM vendor is offering an AI add-on that follows up on quotes. Renee has to decide whether to buy it.</p>
+          <p>Before she does, we’d look at her ten open quotes on a Tuesday morning. Four customers were waiting on Driftline, and the CRM showed every one of those quotes as sent or awaiting the customer. Three of the four had already written back: a question by text, a request for a spec sheet by email, and a yes. The yes arrived on Sunday night, and on Tuesday nobody had scheduled the job.</p>
+        </div>
+        <div class="example-figure">
+          <WorkedExample
+            label="Illustration. Ten open quotes on a Tuesday morning."
+            cells={sample}
+            math="Those four customers had $34,030 in quotes between them. The ten were built to show each kind of problem once, so a real list has more ordinary quotes."
+          />
+          <p>One “just checking in” message sent to every open quote would have been wrong for 6 of the 9 jobs. (Two of the ten quotes were the same job, entered twice.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The decision and one sample recommendation -->
+  <section class="sx-section sx-section-alt reveal" id="sample">
+    <div class="sx-wrap">
+      <div class="sample-grid">
+        <div class="sample-head">
+          <p class="sx-kicker">A sample recommendation</p>
+          <h2 class="sx-title">What Dan would put in writing</h2>
+          <p class="sx-lead">The decision is whether to buy the add-on, and Renee makes it. Dan tells her what he would do, why, and how she can check.</p>
+        </div>
+        <figure class="memo">
+          <figcaption class="fiction-note">{fiction}</figcaption>
+          <blockquote>
+            <p>Hold off on the AI follow-up add-on. For your next ten quotes, use the CRM you already pay for to flag any sent quote with no follow-up date or no owner. Tasha counts the misses on Friday. If the misses are about missing dates and owners, the add-on will not fix them. If the dates are set and follow-ups are still late, we test it then.</p>
+          </blockquote>
+          <dl class="memo-why">
+            {reasons.map((r) => (
+              <div>
+                <dt>{r.term}</dt>
+                <dd>{r.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </figure>
+        <p class="sample-note">This is the first recommendation Renee would get, in her assessment. Advice after a 90-day program has the same shape: what to try or skip, why, who owns it and how to check.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Dan brings, what the team still owns -->
+  <section class="sx-section split reveal" id="who-does-what">
+    <div class="sx-wrap">
+      <p class="sx-kicker">Who does what</p>
+      <h2 class="sx-title">What Dan brings and what your team keeps</h2>
+      <div class="split-grid">
+        <div>
+          <h3>What Dan brings</h3>
+          <ul>
+            {danBrings.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+        <div class="split-team">
+          <h3>What your team keeps</h3>
+          <ul>
+            {teamKeeps.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advisor and Partner -->
+  <section class="sx-section sx-section-alt reveal" id="levels">
+    <div class="sx-wrap">
+      <p class="sx-kicker">Two levels</p>
+      <h2 class="sx-title">How Advisor and Partner differ</h2>
+      <p class="sx-lead">Both begin once a 90-day program has finished. The difference is how much time Dan spends with the people doing the work.</p>
+      <div class="level-grid">
+        <article class="level" id="advisor">
+          <p class="level-tag">Written advice</p>
+          <h3>Strategic AI Advisor</h3>
+          <p>For a team that runs its own process and wants an outside opinion before changing it. Dan follows the AI and software changes that touch your work and writes down what he’d try, what he’d skip and why. You decide and your team makes the change.</p>
+        </article>
+        <article class="level" id="partner">
+          <p class="level-tag">Advice and working time</p>
+          <h3>Strategic AI Partner</h3>
+          <p>The same written advice, plus time with the people who run the process. Once a quarter Dan works with them to tune a workflow they already run, using the numbers they’ve been keeping. The working time has a monthly limit that’s written into the agreement.</p>
+        </article>
+      </div>
+      <p class="level-note">At both levels your team runs its own systems. New builds and upkeep are separate projects.</p>
+    </div>
+  </section>
+
+  <!-- How the assessment and the 90 days fit, and where a separate project begins -->
+  <section class="sx-section split reveal" id="how-it-fits">
+    <div class="sx-wrap">
+      <p class="sx-kicker">Where this fits</p>
+      <h2 class="sx-title">Advice comes after the assessment and the 90 days</h2>
+      <div class="fit-grid">
+        <ol class="phases">
+          {steps.map((s, i) => (
+            <li>
+              <span class="phase-num" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                {s.href && <a href={s.href} class="sx-link">{s.link} &rarr;</a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="split-team" id="separate-project">
+          <h3>Where a separate project begins</h3>
+          <p class="separate-lead">Advice covers decisions about work your team already runs. A separate project begins when something has to be built, connected or looked after.</p>
+          <ul>
+            {separate.map((t) => <li>{t}</li>)}
+          </ul>
+          <p class="separate-note">We can do that work too. Each project gets its own scope, price and approval before anything starts.</p>
+          <p class="separate-note">At Driftline, tuning the quote follow-up the team already runs is Partner work. Connecting the CRM to QuickBooks, so an accepted quote creates its own deposit invoice, would be a separate project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTAStrip
+    headline="Bring the decision you’re sitting on."
+    sub="Tell Dan what you’re being asked to buy or change. He’s in Pinellas County and works with owners across Tampa Bay."
+    note="The first call is free."
+  />
+</Base>
+
+<style>
+  /* The headline carries a long plain phrase, so it gets a wider measure than the other service pages. */
+  .advisor-hero :global(.sh-headline) { max-width: 24ch; }
+
+  /* Example: the story beside its figures */
+  .example-grid {
+    margin-top: var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .story > p, .example-figure > p { font-size: 1.125rem; line-height: 1.6; margin-bottom: var(--space-2); }
+  .story > p:last-child, .example-figure > p { margin-bottom: 0; }
+  .example-figure :global(.example) { margin: 0 0 var(--space-3); }
+
+  /* Sample recommendation: heading and note on the left, the written advice on the right */
+  .sample-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "head memo" "note memo";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    row-gap: var(--space-3);
+  }
+
+  .sample-head { grid-area: head; }
+  .sample-note { grid-area: note; font-size: 1.0625rem; color: var(--color-text-secondary); }
+
+  .memo {
+    grid-area: memo;
+    background: var(--color-white);
+    border: 1px solid rgba(42, 125, 110, 0.45);
+    border-left: 4px solid var(--color-teal);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-5);
+  }
+
+  .fiction-note {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading-medium);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .sx-title + .fiction-note { margin-top: var(--space-2); }
+  .memo .fiction-note { margin-bottom: var(--space-3); }
+
+  .memo blockquote p {
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  .memo-why {
+    margin-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .memo-why > div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .memo-why > div:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .memo-why dt {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    font-size: 0.9375rem;
+    color: var(--color-deep-teal);
+    padding-top: 2px;
+  }
+
+  .memo-why dd { font-size: 1.0625rem; line-height: 1.55; }
+
+  /* Two-column lists: who does what, and where a separate project begins */
+  .split-grid {
+    margin-top: var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+
+  .split h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    font-size: 1.125rem;
+    color: var(--color-navy);
+  }
+
+  .split-grid h3,
+  .split-team > h3 {
+    padding-bottom: var(--space-1);
+    border-bottom: 3px solid var(--color-teal);
+    margin-bottom: var(--space-1);
+  }
+
+  .split-team > h3 { border-bottom-color: var(--color-navy); }
+  .split ul { list-style: none; }
+
+  .split ul li {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .split ul li:last-child { border-bottom: none; }
+
+  /* Advisor and Partner */
+  .level-grid {
+    margin-top: var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    align-items: stretch;
+  }
+
+  .level {
+    padding: var(--space-5);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-navy);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .level h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    font-size: 1.5rem;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-navy);
+    margin-bottom: var(--space-1);
+  }
+
+  .level p:not(.level-tag) { font-size: 1.0625rem; line-height: 1.55; }
+
+  .level-tag {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading-medium);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-deep-teal);
+    margin-bottom: var(--space-1);
+  }
+
+  .level-note { margin-top: var(--space-3); font-size: 1.0625rem; color: var(--color-text-secondary); }
+
+  /* How it fits */
+  .fit-grid {
+    margin-top: var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .phases { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+  .phases li { display: flex; gap: var(--space-2); }
+
+  .phase-num {
+    flex-shrink: 0;
+    width: 28px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--color-teal);
+  }
+
+  .phases h3 { margin-bottom: 2px; }
+  .phases p { font-size: 1.0625rem; line-height: 1.55; }
+  .phases .sx-link { margin-top: var(--space-1); }
+
+  .separate-lead { font-size: 1.0625rem; line-height: 1.55; padding-top: var(--space-1); }
+  .separate-note { margin-top: var(--space-2); font-size: 1rem; color: var(--color-text-secondary); }
+
+  @media (max-width: 960px) {
+    .example-grid, .split-grid, .level-grid, .fit-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .sample-grid {
+      grid-template-columns: 1fr;
+      grid-template-areas: "head" "memo" "note";
+      grid-template-rows: auto;
+    }
+
+    .level-grid { gap: var(--space-3); }
+    .memo, .level { padding: var(--space-3); }
+  }
+
+  @media (max-width: 640px) {
+    .memo-why > div { grid-template-columns: 1fr; gap: 4px; }
+    .memo blockquote p { font-size: 1.125rem; }
+    .example-grid, .split-grid, .level-grid, .fit-grid { margin-top: var(--space-3); }
+  }
+</style>

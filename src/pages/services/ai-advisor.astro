@@ -36,7 +36,7 @@ const steps = [
   { title: "A free 30-minute call", body: "Walk Dan through the last job that slipped. In the example, Renee’s was the cafe that said yes on Sunday night." },
   { title: "A paid assessment", body: "Dan traces one ordinary job and one exception, step by step, to the place each one stalls. You get a written plan you can use yourself.", href: "/services/#business-systems", link: "See what the assessment covers" },
   { title: "A 90-day program with your team or one-on-one", body: "You and your team build the change on real work and test it on the exceptions. The last sessions are for running it without Dan in the room.", href: "/services/ai-concierge/", link: "See the 90-day program" },
-  { title: "Ongoing advice", body: "At the day-90 review, Dan asks which decisions you’d still want an outside opinion on. In the example, Renee would have three: whether to buy the add-on, what to do when the CRM or ChatGPT changes, and which handoff to fix next. If you have none, the work is finished." },
+  { title: "Ongoing advice", body: "When the 90 days end, Dan asks which decisions you’d still want an outside opinion on. In the example, Renee would have three: whether to buy the add-on, whether a change to her CRM is worth acting on, and which handoff to fix next. If you have none, the work is finished." },
 ];
 
 const separate = [
@@ -93,7 +93,7 @@ const service = {
         </div>
         <div class="example-figure">
           <WorkedExample
-            label="Illustration. Ten open quotes on a Tuesday morning."
+            label="Illustration. Ten open quotes at a fictional company on a Tuesday morning."
             cells={sample}
             math="Those four customers had $34,030 in quotes between them. That is the size of the four quotes, not a forecast of what will close. The ten were built to show each kind of problem once, so a real list has more ordinary quotes."
           />
@@ -115,6 +115,7 @@ const service = {
         <figure class="memo">
           <figcaption class="fiction-note">{fiction}</figcaption>
           <blockquote>
+            <p class="memo-to">To Renee, from Dan</p>
             <p>Hold off on the AI follow-up add-on. For your next ten quotes, use the CRM you already pay for to flag any sent quote with no follow-up date or no estimator. Tasha counts the misses on Friday. If the misses are blank dates and blank names, the add-on will not fix them. If the dates and names are filled in and follow-ups are still late, we test it then.</p>
           </blockquote>
           <dl class="memo-why">
@@ -136,7 +137,7 @@ const service = {
     <div class="sx-wrap">
       <p class="sx-kicker">How it starts</p>
       <h2 class="sx-title">Four steps, and you can stop after any of them</h2>
-      <p class="sx-lead">Only the first call is free. The assessment, the 90-day program and ongoing advice are each paid and agreed on their own. On the call, Dan explains the assessment fee, and the scope and price are in writing before you decide.</p>
+      <p class="sx-lead">Only the first call is free. The assessment, the 90-day program and ongoing advice are each paid and agreed on their own, and finishing one never commits you to the next. On the call, Dan explains the assessment fee, and the scope and price are in writing before you decide.</p>
       <div class="fit-grid">
         <ol class="phases">
           {steps.map((s, i) => (
@@ -156,7 +157,7 @@ const service = {
           <ul>
             {separate.map((t) => <li>{t}</li>)}
           </ul>
-          <p class="separate-note">We can do that work too. Each project gets its own scope, price and approval before anything starts.</p>
+          <p class="separate-note">We can take on a build or a connection as a separate project. Each one gets its own scope, price and approval before anything starts.</p>
           <p class="separate-note">In the example, tuning the quote follow-up the team already runs is ongoing advice at the Partner level, described below. Connecting the CRM to QuickBooks, so an accepted quote creates its own deposit invoice, would be a separate project.</p>
         </div>
       </div>
@@ -168,7 +169,7 @@ const service = {
     <div class="sx-wrap">
       <p class="sx-kicker">Two levels</p>
       <h2 class="sx-title">How Advisor and Partner differ</h2>
-      <p class="sx-lead">Both begin once a 90-day program has finished. The difference is how much time Dan spends with the people doing the work.</p>
+      <p class="sx-lead">Both begin once a 90-day program has finished. Your first written recommendation comes earlier, in the assessment. The difference is how much time Dan spends with the people doing the work.</p>
       <div class="level-grid">
         <article class="level" id="advisor">
           <p class="level-tag">Written advice</p>
@@ -275,6 +276,8 @@ const service = {
     color: var(--color-navy);
     text-wrap: pretty;
   }
+
+  .memo-to { font-family: var(--font-heading); font-size: 0.875rem; font-weight: 500; color: var(--color-text-secondary); margin-bottom: var(--space-1); }
 
   .memo-why {
     margin-top: var(--space-3);

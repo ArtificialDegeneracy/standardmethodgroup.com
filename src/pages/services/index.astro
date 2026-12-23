@@ -67,6 +67,7 @@ const expect = [
           <a href="/services/ai-concierge/#individual" class="sx-link">See the individual program &rarr;</a>
         </article>
       </div>
+      <p class="web-note">Want an outside opinion after the 90 days? <a href="/services/ai-advisor/" class="sx-link">See how ongoing advice works &rarr;</a></p>
       <p class="web-note">Need a website or a customer booking process? <a href="/services/websites/" class="sx-link">See our website work &rarr;</a></p>
     </div>
   </section>
@@ -250,6 +251,7 @@ const expect = [
   .web .sx-link { margin-top: auto; }
 
   .web-note { margin-top: var(--space-5); font-size: 1.0625rem; }
+  .web-note + .web-note { margin-top: var(--space-1); }
 
   @media (max-width: 960px) {
     .featured-grid, .support-grid { grid-template-columns: 1fr; gap: var(--space-5); }

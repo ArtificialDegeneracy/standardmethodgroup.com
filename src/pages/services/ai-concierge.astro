@@ -9,7 +9,7 @@ const months = [
   { title: "First month", body: "Use the assessment to choose a starting point. Agree on what information we can use and set up a first version together." },
   { title: "Second month", body: "Work with it between sessions. Bring back what took too long, anything you didn’t trust and the parts you didn’t use." },
   { title: "Third month", body: "Make the changes, walk through what to do if something goes wrong and compare the result with where you started." },
-  { title: "After the program", body: "Keep using what you’ve built. If you’d like ongoing advice, we can agree on that separately." },
+  { title: "After the program", body: "Keep using what you’ve built. If you’d like ongoing advice, we can agree on that separately.", href: "/services/ai-advisor/", link: "See how ongoing advice works" },
 ];
 
 const included = [
@@ -80,6 +80,7 @@ const faqs = [
               <div>
                 <h3>{m.title}</h3>
                 <p>{m.body}</p>
+                {m.href && <a href={m.href} class="sx-link">{m.link} &rarr;</a>}
               </div>
             </li>
           ))}
@@ -164,6 +165,7 @@ const faqs = [
   }
 
   .phases p { font-size: 1rem; line-height: 1.5; }
+  .phases .sx-link { margin-top: var(--space-1); }
 
   /* Two ways to begin */
   .begin-grid {

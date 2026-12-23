@@ -83,7 +83,7 @@ const service = {
   <section class="sx-section reveal" id="example">
     <div class="sx-wrap">
       <p class="sx-kicker">An owner’s example</p>
-      <h2 class="sx-title">She bought a CRM in March. Her team still asks who to call back.</h2>
+      <h2 class="sx-title">She bought a CRM in March. Her team still asks her who to call back.</h2>
       <p class="fiction-note">{fiction}</p>
       <div class="example-grid">
         <div class="story">
@@ -216,6 +216,9 @@ const service = {
 <style>
   /* The headline carries a long plain phrase, so it gets a wider measure than the other service pages. */
   .advisor-hero :global(.sh-headline) { max-width: 24ch; }
+
+  /* Even line lengths, so a long heading does not leave one word on its last line. */
+  .sx-title { text-wrap: balance; }
 
   /* Example: the story beside its figures */
   .example-grid {

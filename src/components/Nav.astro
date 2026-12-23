@@ -34,14 +34,14 @@ const isActive = (href: string) => {
       <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" class="nav-cta">Book a call</a>
     </nav>
 
-    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+    <button type="button" aria-controls="mobile-menu" class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
       <span class="hamburger-line"></span>
       <span class="hamburger-line"></span>
       <span class="hamburger-line"></span>
     </button>
   </div>
 
-  <div class="mobile-menu" aria-hidden="true">
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
     <nav class="mobile-menu-inner" aria-label="Mobile navigation">
       {navLinks.map(link => (
         <a
@@ -57,30 +57,62 @@ const isActive = (href: string) => {
 </header>
 
 <script>
-  // Re-run on every page: ClientRouter swaps the DOM without reloading scripts.
+  // ClientRouter swaps the document. Release listeners before the next page takes over.
+  let cleanup: (() => void) | undefined;
+  document.addEventListener('astro:before-swap', () => cleanup?.());
   document.addEventListener('astro:page-load', () => {
-    const hamburger = document.querySelector('.nav-hamburger');
-    const mobileMenu = document.querySelector('.mobile-menu');
-
-    hamburger?.addEventListener('click', () => {
-      const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
-      hamburger.setAttribute('aria-expanded', String(!isOpen));
-      hamburger.classList.toggle('open');
-      mobileMenu?.classList.toggle('open');
-      mobileMenu?.setAttribute('aria-hidden', String(isOpen));
-      document.body.style.overflow = isOpen ? '' : 'hidden';
-    });
-
-    // Close menu on link click
-    mobileMenu?.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger?.setAttribute('aria-expanded', 'false');
-        hamburger?.classList.remove('open');
-        mobileMenu.classList.remove('open');
-        mobileMenu.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      });
-    });
+    cleanup?.();
+    const toggle = document.querySelector<HTMLButtonElement>('.nav-hamburger');
+    const menu = document.querySelector<HTMLElement>('#mobile-menu');
+    if (!toggle || !menu) return;
+    const ctrl = new AbortController();
+    const options = { signal: ctrl.signal };
+    const narrow = window.matchMedia('(max-width: 768px)');
+    let open = false;
+    let priorOverflow = '';
+    function setMenu(value: boolean) {
+      if (value === open) return;
+      open = value;
+      if (open) priorOverflow = document.body.style.overflow;
+      document.body.style.overflow = open ? 'hidden' : priorOverflow;
+      toggle!.setAttribute('aria-expanded', String(open));
+      toggle!.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle!.classList.toggle('open', open);
+      menu!.classList.toggle('open', open);
+      menu!.setAttribute('aria-hidden', String(!open));
+    }
+    toggle.addEventListener('click', () => setMenu(!open), options);
+    menu.addEventListener('click', e => {
+      if (e.target instanceof Element && e.target.closest('a')) {
+        setMenu(false);
+        toggle.focus({ preventScroll: true });
+      }
+    }, options);
+    document.addEventListener('keydown', e => {
+      if (!open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMenu(false);
+        toggle.focus({ preventScroll: true });
+      } else if (e.key === 'Tab') {
+        const links = menu.querySelectorAll<HTMLAnchorElement>('a[href]');
+        const last = links[links.length - 1] || toggle;
+        if (e.shiftKey && document.activeElement === toggle) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          toggle.focus();
+        }
+      }
+    }, options);
+    narrow.addEventListener('change', () => {
+      if (!narrow.matches && open) {
+        setMenu(false);
+        document.querySelector<HTMLElement>('.nav-logo')?.focus({ preventScroll: true });
+      }
+    }, options);
+    cleanup = () => { setMenu(false); ctrl.abort(); };
   });
 </script>
 
@@ -237,6 +269,7 @@ const isActive = (href: string) => {
     left: 0;
     right: 0;
     bottom: 0;
+    overflow-y: auto;
     background: var(--color-navy);
     z-index: 99;
   }
@@ -246,6 +279,9 @@ const isActive = (href: string) => {
   }
 
   .mobile-menu-inner {
+    margin-block: auto;
+    flex-shrink: 0;
+    min-height: min-content;
     display: flex;
     flex-direction: column;
     align-items: center;

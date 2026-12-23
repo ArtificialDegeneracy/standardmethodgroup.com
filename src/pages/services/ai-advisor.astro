@@ -16,8 +16,8 @@ const sample = [
 
 const reasons = [
   { term: "Why", body: "Seven of her ten quotes had no follow-up date and one had no estimator. Those gaps are in how quotes get entered, and the CRM she already pays for can flag them." },
-  { term: "Who owns it", body: "Tasha, the office manager. She keeps the Friday count." },
-  { term: "How to check", body: "Count again on the next ten quotes. If the dates and owners are in place and follow-ups are still late, that’s when the add-on gets a test." },
+  { term: "Who is responsible", body: "Tasha, the office manager. She keeps the Friday count." },
+  { term: "How to check", body: "Count again on the next ten quotes. If the dates and names are filled in and follow-ups are still late, that’s when the add-on gets a test." },
 ];
 
 const danBrings = [
@@ -28,15 +28,15 @@ const danBrings = [
 
 const teamKeeps = [
   "The decision. You can say no.",
-  "The accounts, the prompts and everything else your team has built.",
-  "The work itself. A person on your team checks every reply before it goes to a customer.",
+  "Your accounts, the instructions your team writes for its AI tools and everything else it builds.",
+  "The work itself. When an AI tool drafts a reply to a customer, a person on your team reads it and sends it.",
 ];
 
 const steps = [
-  { title: "A free 30-minute call", body: "Walk Dan through the last job that slipped. Renee’s was the cafe that said yes on Sunday night." },
-  { title: "A paid assessment", body: "Dan traces one ordinary job and one exception from start to finish. You get a written plan you can use yourself.", href: "/services/#business-systems", link: "See what the assessment covers" },
-  { title: "90 days with your team or one-on-one", body: "You and your team build the change on real work, test it on the exceptions and learn to run it without Dan in the room.", href: "/services/ai-concierge/", link: "See the 90-day program" },
-  { title: "Ongoing advice", body: "At the day-90 review, Dan asks which decisions you’d still want an outside opinion on. Renee would have three: whether to buy the add-on, what to do when the CRM or ChatGPT changes, and which handoff to fix next. If you have none, the work is finished." },
+  { title: "A free 30-minute call", body: "Walk Dan through the last job that slipped. In the example, Renee’s was the cafe that said yes on Sunday night." },
+  { title: "A paid assessment", body: "Dan traces one ordinary job and one exception, step by step, to the place each one stalls. You get a written plan you can use yourself.", href: "/services/#business-systems", link: "See what the assessment covers" },
+  { title: "A 90-day program with your team or one-on-one", body: "You and your team build the change on real work and test it on the exceptions. The last sessions are for running it without Dan in the room.", href: "/services/ai-concierge/", link: "See the 90-day program" },
+  { title: "Ongoing advice", body: "At the day-90 review, Dan asks which decisions you’d still want an outside opinion on. In the example, Renee would have three: whether to buy the add-on, what to do when the CRM or ChatGPT changes, and which handoff to fix next. If you have none, the work is finished." },
 ];
 
 const separate = [
@@ -69,13 +69,13 @@ const service = {
 >
   <div class="advisor-hero">
     <ServiceHero
-      eyebrow="Ongoing advice · Tampa Bay"
-      headline="Fractional AI and operations advisor for Tampa Bay small businesses"
-      sub="For owner-led businesses with 5 to 50 employees. You get a part-time, outside opinion on which AI and software changes to try, which to skip and how to tell if one worked. Your team runs the work and keeps what it builds."
+      eyebrow="Fractional AI and operations advisor"
+      headline="An outside opinion before you buy more software"
+      sub="For owner-led Tampa Bay businesses with 5 to 50 employees. Maybe you bought a CRM and your team still asks you who to call back. Fractional means part-time: you get Dan Rockhold’s outside opinion on which AI and software changes to try, which to skip and how to tell if one worked. Your team runs the work and keeps what it builds."
       primaryText="Book a 30-minute call with Dan"
       secondaryText="Read a sample recommendation ↓"
       secondaryHref="#sample"
-      note="Your first call is free. You’ll speak directly with Dan Rockhold."
+      note="Your first call is free, and it’s with Dan."
     />
   </div>
 
@@ -89,15 +89,15 @@ const service = {
         <div class="story">
           <p>Renee Castillo owns Driftline Fence &amp; Gate, a 14-person fence and gate installer in Pinellas County. Every morning someone asks her, “Who do I need to call back?” She answers from memory, her texts and a legal pad.</p>
           <p>Now the CRM vendor is offering an AI add-on that follows up on quotes. Renee has to decide whether to buy it.</p>
-          <p>Before she does, we’d look at her ten open quotes on a Tuesday morning. Four customers were waiting on Driftline, and the CRM showed every one of those quotes as sent or awaiting the customer. Three of the four had already written back: a question by text, a request for a spec sheet by email, and a yes. The yes arrived on Sunday night, and on Tuesday nobody had scheduled the job.</p>
+          <p>Before she does, we’d look at her ten open quotes on a Tuesday morning. In this example, four customers were waiting on Driftline, and the CRM showed every one of those quotes as sent or awaiting the customer. Three of the four had already written back: a question by text, a request for a spec sheet by email, and a yes. The yes arrived on Sunday night, and on Tuesday nobody had scheduled the job.</p>
         </div>
         <div class="example-figure">
           <WorkedExample
             label="Illustration. Ten open quotes on a Tuesday morning."
             cells={sample}
-            math="Those four customers had $34,030 in quotes between them. The ten were built to show each kind of problem once, so a real list has more ordinary quotes."
+            math="Those four customers had $34,030 in quotes between them. That is the size of the four quotes, not a forecast of what will close. The ten were built to show each kind of problem once, so a real list has more ordinary quotes."
           />
-          <p>One “just checking in” message sent to every open quote would have been wrong for 6 of the 9 jobs. (Two of the ten quotes were the same job, entered twice.)</p>
+          <p>One “just checking in” message sent to every open quote would have been wrong for 6 of the 9 jobs. Three customers had already written back, one wanted a site walk first, one had asked Driftline to wait, and one saved draft still had an old price. (Two of the ten quotes were the same job, entered twice.)</p>
         </div>
       </div>
     </div>
@@ -115,7 +115,7 @@ const service = {
         <figure class="memo">
           <figcaption class="fiction-note">{fiction}</figcaption>
           <blockquote>
-            <p>Hold off on the AI follow-up add-on. For your next ten quotes, use the CRM you already pay for to flag any sent quote with no follow-up date or no owner. Tasha counts the misses on Friday. If the misses are about missing dates and owners, the add-on will not fix them. If the dates are set and follow-ups are still late, we test it then.</p>
+            <p>Hold off on the AI follow-up add-on. For your next ten quotes, use the CRM you already pay for to flag any sent quote with no follow-up date or no estimator. Tasha counts the misses on Friday. If the misses are blank dates and blank names, the add-on will not fix them. If the dates and names are filled in and follow-ups are still late, we test it then.</p>
           </blockquote>
           <dl class="memo-why">
             {reasons.map((r) => (
@@ -126,8 +126,62 @@ const service = {
             ))}
           </dl>
         </figure>
-        <p class="sample-note">This is the first recommendation Renee would get, in her assessment. Advice after a 90-day program has the same shape: what to try or skip, why, who owns it and how to check.</p>
+        <p class="sample-note">This is the kind of recommendation Renee would get in writing from her assessment. Advice after a 90-day program has the same shape: what to try or skip, why, who is responsible and how to check.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- How the assessment and the 90 days fit, and where a separate project begins -->
+  <section class="sx-section split reveal" id="how-it-fits">
+    <div class="sx-wrap">
+      <p class="sx-kicker">How it starts</p>
+      <h2 class="sx-title">Four steps, and you can stop after any of them</h2>
+      <p class="sx-lead">Only the first call is free. The assessment, the 90-day program and ongoing advice are each paid and agreed on their own. On the call, Dan explains the assessment fee, and the scope and price are in writing before you decide.</p>
+      <div class="fit-grid">
+        <ol class="phases">
+          {steps.map((s, i) => (
+            <li>
+              <span class="phase-num" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                {s.href && <a href={s.href} class="sx-link">{s.link} &rarr;</a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="split-team" id="separate-project">
+          <h3>Where a separate project begins</h3>
+          <p class="separate-lead">Advice covers decisions about work your team already runs. A separate project begins when something has to be built, connected or looked after.</p>
+          <ul>
+            {separate.map((t) => <li>{t}</li>)}
+          </ul>
+          <p class="separate-note">We can do that work too. Each project gets its own scope, price and approval before anything starts.</p>
+          <p class="separate-note">In the example, tuning the quote follow-up the team already runs is ongoing advice at the Partner level, described below. Connecting the CRM to QuickBooks, so an accepted quote creates its own deposit invoice, would be a separate project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advisor and Partner -->
+  <section class="sx-section sx-section-alt reveal" id="levels">
+    <div class="sx-wrap">
+      <p class="sx-kicker">Two levels</p>
+      <h2 class="sx-title">How Advisor and Partner differ</h2>
+      <p class="sx-lead">Both begin once a 90-day program has finished. The difference is how much time Dan spends with the people doing the work.</p>
+      <div class="level-grid">
+        <article class="level" id="advisor">
+          <p class="level-tag">Written advice</p>
+          <h3>Strategic AI Advisor</h3>
+          <p>For a team that runs its own process and wants an outside opinion before changing it. Dan follows the AI and software changes that touch your work and writes down what he’d try, what he’d skip and why. You decide and your team makes the change.</p>
+        </article>
+        <article class="level" id="partner">
+          <p class="level-tag">Advice and working time</p>
+          <h3>Strategic AI Partner</h3>
+          <p>The same written advice, plus working time with the people who run the process. The agreement includes a set number of Dan’s hours each month. Once a quarter, part of that time is a working session to tune a workflow they already run, using the numbers they’ve been keeping.</p>
+        </article>
+      </div>
+      <p class="level-note">At both levels your team runs its own systems. New builds and upkeep are separate projects.</p>
     </div>
   </section>
 
@@ -153,69 +207,16 @@ const service = {
     </div>
   </section>
 
-  <!-- Advisor and Partner -->
-  <section class="sx-section sx-section-alt reveal" id="levels">
-    <div class="sx-wrap">
-      <p class="sx-kicker">Two levels</p>
-      <h2 class="sx-title">How Advisor and Partner differ</h2>
-      <p class="sx-lead">Both begin once a 90-day program has finished. The difference is how much time Dan spends with the people doing the work.</p>
-      <div class="level-grid">
-        <article class="level" id="advisor">
-          <p class="level-tag">Written advice</p>
-          <h3>Strategic AI Advisor</h3>
-          <p>For a team that runs its own process and wants an outside opinion before changing it. Dan follows the AI and software changes that touch your work and writes down what he’d try, what he’d skip and why. You decide and your team makes the change.</p>
-        </article>
-        <article class="level" id="partner">
-          <p class="level-tag">Advice and working time</p>
-          <h3>Strategic AI Partner</h3>
-          <p>The same written advice, plus time with the people who run the process. Once a quarter Dan works with them to tune a workflow they already run, using the numbers they’ve been keeping. The working time has a monthly limit that’s written into the agreement.</p>
-        </article>
-      </div>
-      <p class="level-note">At both levels your team runs its own systems. New builds and upkeep are separate projects.</p>
-    </div>
-  </section>
-
-  <!-- How the assessment and the 90 days fit, and where a separate project begins -->
-  <section class="sx-section split reveal" id="how-it-fits">
-    <div class="sx-wrap">
-      <p class="sx-kicker">Where this fits</p>
-      <h2 class="sx-title">Advice comes after the assessment and the 90 days</h2>
-      <div class="fit-grid">
-        <ol class="phases">
-          {steps.map((s, i) => (
-            <li>
-              <span class="phase-num" aria-hidden="true">{i + 1}</span>
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-                {s.href && <a href={s.href} class="sx-link">{s.link} &rarr;</a>}
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div class="split-team" id="separate-project">
-          <h3>Where a separate project begins</h3>
-          <p class="separate-lead">Advice covers decisions about work your team already runs. A separate project begins when something has to be built, connected or looked after.</p>
-          <ul>
-            {separate.map((t) => <li>{t}</li>)}
-          </ul>
-          <p class="separate-note">We can do that work too. Each project gets its own scope, price and approval before anything starts.</p>
-          <p class="separate-note">At Driftline, tuning the quote follow-up the team already runs is Partner work. Connecting the CRM to QuickBooks, so an accepted quote creates its own deposit invoice, would be a separate project.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <CTAStrip
     headline="Bring the decision you’re sitting on."
-    sub="Tell Dan what you’re being asked to buy or change. He’s in Pinellas County and works with owners across Tampa Bay."
+    sub="Tell Dan what you’re being asked to buy or change, or walk him through the last job that slipped. He’s in Pinellas County and works with owners across Tampa Bay."
     note="The first call is free."
   />
 </Base>
 
 <style>
-  /* The headline carries a long plain phrase, so it gets a wider measure than the other service pages. */
-  .advisor-hero :global(.sh-headline) { max-width: 24ch; }
+  /* Two even lines at desktop width, so the headline does not leave two words on its last line. */
+  .advisor-hero :global(.sh-headline) { max-width: 24ch; text-wrap: balance; }
 
   /* Even line lengths, so a long heading does not leave one word on its last line. */
   .sx-title { text-wrap: balance; }
@@ -282,7 +283,7 @@ const service = {
 
   .memo-why > div {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: var(--space-2);
     padding: var(--space-2) 0;
     border-bottom: 1px solid var(--color-border);

@@ -17,6 +17,10 @@ const { entry } = Astro.props;
 
 // Closing invitation per note (outside the article body).
 const closing: Record<string, { headline: string; body: string }> = {
+  'start-with-the-thing-you-always-forget': {
+    headline: 'What do you always forget?',
+    body: 'Tell Dan the first thing that came to mind. We’ll talk through how it gets done today and what it would take to hand it off.',
+  },
   'your-business-might-be-losing-customers': {
     headline: 'Who answered your last five inquiries?',
     body: 'If there’s one you can’t account for, tell Dan where it came in. We’ll talk through who saw it and where the follow-up stopped.',
